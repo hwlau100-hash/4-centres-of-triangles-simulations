@@ -1,0 +1,2565 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Four Centres of a Triangle | HKDSE S.3 Mathematics</title>
+  <!-- Tailwind CSS for responsive layout and modern UI -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter & Noto Sans TC for crisp English + Traditional Chinese display -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      font-family: 'Inter', 'Noto Sans TC', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+    .math-var {
+      font-family: 'Times New Roman', Georgia, serif;
+      font-style: italic;
+    }
+    canvas {
+      touch-action: none;
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col">
+
+  <!-- Top Header & Bilingual Switcher -->
+  <header class="bg-white border-b border-slate-200 sticky top-0 z-20 shadow-xs">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-indigo-600 text-white flex items-center justify-center font-extrabold text-lg shadow-xs shrink-0">
+          △
+        </div>
+        <div>
+          <div class="flex items-center gap-2 flex-wrap">
+            <span class="px-2 py-0.5 rounded-md text-[11px] font-extrabold uppercase tracking-wider bg-indigo-100 text-indigo-700">
+              HKDSE S.3 Math
+            </span>
+            <h1 id="appTitle" class="text-base sm:text-xl font-extrabold text-slate-900 tracking-tight">
+              Four Centres of a Triangle 三角形的四心
+            </h1>
+          </div>
+          <p id="appSubtitle" class="text-xs text-slate-500 mt-0.5">
+            Interactive Geometry Simulation — Drag vertices A, B, C to explore properties &amp; relationships
+          </p>
+        </div>
+      </div>
+
+      <!-- Right Controls: Snap-to-Grid & Bilingual Toggle -->
+      <div class="flex items-center gap-2">
+        <button id="gridBtn" onclick="toggleGridSnap()" class="px-3 py-2 rounded-xl text-xs font-bold bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-300 transition flex items-center gap-1.5">
+          <svg class="w-4 h-4 text-slate-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16M6 4v16M12 4v16M18 4v16" />
+          </svg>
+          <span id="gridBtnText">Grid: OFF</span>
+        </button>
+
+        <button onclick="toggleLanguage()" class="px-3 py-2 rounded-xl text-xs font-bold bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border border-indigo-200 transition flex items-center gap-1.5">
+          <svg class="w-4 h-4 text-indigo-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3 5h12M9 3v2m1.048 9.5A18.022 18.022 0 016.412 9m6.088 9h7M11 21l5-10 5 10M12.751 5C11.783 10.77 8.07 15.61 3 18.129" />
+          </svg>
+          <span id="langBtnText">EN Only 純英文</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- 5-Page Navigation Tabs (P.1 to P.5) -->
+    <nav class="bg-slate-100/80 border-t border-slate-200/80">
+      <div class="max-w-7xl mx-auto px-3 sm:px-6 py-2 flex items-center gap-1.5 sm:gap-2 overflow-x-auto">
+        <button id="tab-1" onclick="switchPage(1)" class="tab-btn px-3 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap transition flex items-center gap-2">
+          <span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span>
+          <span id="tabText-1">P.1 Incentre 內心</span>
+        </button>
+        <button id="tab-2" onclick="switchPage(2)" class="tab-btn px-3 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap transition flex items-center gap-2">
+          <span class="w-2.5 h-2.5 rounded-full bg-blue-500"></span>
+          <span id="tabText-2">P.2 Circumcentre 外心</span>
+        </button>
+        <button id="tab-3" onclick="switchPage(3)" class="tab-btn px-3 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap transition flex items-center gap-2">
+          <span class="w-2.5 h-2.5 rounded-full bg-amber-500"></span>
+          <span id="tabText-3">P.3 Centroid 形心</span>
+        </button>
+        <button id="tab-4" onclick="switchPage(4)" class="tab-btn px-3 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap transition flex items-center gap-2">
+          <span class="w-2.5 h-2.5 rounded-full bg-rose-500"></span>
+          <span id="tabText-4">P.4 Orthocentre 垂心</span>
+        </button>
+        <button id="tab-5" onclick="switchPage(5)" class="tab-btn px-3 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap transition flex items-center gap-2">
+          <span class="w-2.5 h-2.5 rounded-full bg-purple-600"></span>
+          <span id="tabText-5">P.5 All 4 Centres 四心總覽</span>
+        </button>
+        <button id="tab-6" onclick="switchPage(6)" class="tab-btn px-3 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap transition flex items-center gap-2">
+          <span class="w-2.5 h-2.5 rounded-full bg-teal-600"></span>
+          <span id="tabText-6">P.6 MC Quiz 選擇題測驗</span>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Main Workspace -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-3 sm:px-6 py-4 sm:py-6">
+    <div id="simWorkspace" class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+
+      <!-- Left Column: Interactive Canvas & Triangle Presets (7 cols on desktop) -->
+      <div class="lg:col-span-7 flex flex-col gap-3">
+        <!-- Preset Toolbar -->
+        <div class="bg-white rounded-2xl border border-slate-200 p-3 shadow-2xs flex flex-wrap items-center justify-between gap-2">
+          <div class="flex items-center gap-1.5 flex-wrap">
+            <span id="presetLabel" class="text-xs font-bold text-slate-500 mr-1">Triangle Shape 三角形類型:</span>
+            <button onclick="applyPreset('acute')" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 hover:bg-indigo-50 hover:text-indigo-700 text-slate-700 border border-slate-200 transition">
+              <span id="presetAcute">Acute 銳角</span>
+            </button>
+            <button onclick="applyPreset('right')" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 hover:bg-indigo-50 hover:text-indigo-700 text-slate-700 border border-slate-200 transition">
+              <span id="presetRight">Right 直角</span>
+            </button>
+            <button onclick="applyPreset('obtuse')" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 hover:bg-indigo-50 hover:text-indigo-700 text-slate-700 border border-slate-200 transition">
+              <span id="presetObtuse">Obtuse 鈍角</span>
+            </button>
+            <button onclick="applyPreset('isosceles')" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 hover:bg-indigo-50 hover:text-indigo-700 text-slate-700 border border-slate-200 transition">
+              <span id="presetIsosceles">Isosceles 等腰</span>
+            </button>
+            <button onclick="applyPreset('equilateral')" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 hover:bg-indigo-50 hover:text-indigo-700 text-slate-700 border border-slate-200 transition">
+              <span id="presetEquilateral">Equilateral 等邊</span>
+            </button>
+          </div>
+          <button onclick="resetCurrentPage()" class="px-2.5 py-1.5 rounded-lg text-xs font-bold text-slate-600 hover:text-slate-900 hover:bg-slate-100 transition">
+            ↺ <span id="resetBtnText">Reset 重設</span>
+          </button>
+        </div>
+
+        <!-- Interactive Geometry Canvas Container -->
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-xs overflow-hidden relative">
+          <!-- Floating Live Status Badges -->
+          <div class="px-3.5 py-2.5 bg-slate-50/90 border-b border-slate-200/80 flex flex-wrap items-center justify-between gap-2 text-xs">
+            <div class="flex items-center gap-2">
+              <span id="triTypeBadge" class="px-2.5 py-1 rounded-lg font-bold bg-emerald-100 text-emerald-800">
+                Acute-angled Triangle 銳角三角形
+              </span>
+              <span id="centreLocBadge" class="px-2.5 py-1 rounded-lg font-bold bg-indigo-100 text-indigo-800">
+                Inside Triangle 三角形內部
+              </span>
+            </div>
+            <div id="dragHint" class="text-slate-500 font-medium">
+              Drag A, B, or C 拖動頂點
+            </div>
+          </div>
+
+          <!-- Responsive Canvas Wrapper -->
+          <div id="canvasWrapper" class="w-full h-[380px] sm:h-[460px] lg:h-[500px] relative bg-white">
+            <canvas id="geoCanvas" class="w-full h-full block cursor-grab active:cursor-grabbing"></canvas>
+          </div>
+
+          <!-- Live Angle & Side Measurement Bar -->
+          <div class="px-3.5 py-2.5 bg-slate-50 border-t border-slate-200/80 grid grid-cols-3 sm:grid-cols-6 gap-2 text-center text-xs">
+            <div class="bg-white rounded-lg p-1.5 border border-slate-200/80">
+              <span class="text-slate-400 font-semibold block">∠A</span>
+              <span id="valAngleA" class="font-bold text-slate-800">60.0°</span>
+            </div>
+            <div class="bg-white rounded-lg p-1.5 border border-slate-200/80">
+              <span class="text-slate-400 font-semibold block">∠B</span>
+              <span id="valAngleB" class="font-bold text-slate-800">60.0°</span>
+            </div>
+            <div class="bg-white rounded-lg p-1.5 border border-slate-200/80">
+              <span class="text-slate-400 font-semibold block">∠C</span>
+              <span id="valAngleC" class="font-bold text-slate-800">60.0°</span>
+            </div>
+            <div class="bg-white rounded-lg p-1.5 border border-slate-200/80">
+              <span class="text-slate-400 font-semibold block">BC (a)</span>
+              <span id="valSideA" class="font-bold text-slate-700">10.0</span>
+            </div>
+            <div class="bg-white rounded-lg p-1.5 border border-slate-200/80">
+              <span class="text-slate-400 font-semibold block">AC (b)</span>
+              <span id="valSideB" class="font-bold text-slate-700">10.0</span>
+            </div>
+            <div class="bg-white rounded-lg p-1.5 border border-slate-200/80">
+              <span class="text-slate-400 font-semibold block">AB (c)</span>
+              <span id="valSideC" class="font-bold text-slate-700">10.0</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Column: HKDSE S.3 Key Properties, Interactive Controls & Notes (5 cols on desktop) -->
+      <div class="lg:col-span-5 flex flex-col gap-4">
+        <div id="infoPanel" class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 shadow-xs">
+          <!-- Dynamically populated for P.1 to P.5 -->
+        </div>
+
+        <!-- Bottom Prev / Next Page Navigation -->
+        <div class="flex items-center justify-between gap-3">
+          <button id="prevPageBtn" onclick="switchPage(state.page - 1)" class="flex-1 py-2.5 px-4 rounded-xl bg-white hover:bg-slate-100 border border-slate-200 text-xs sm:text-sm font-bold text-slate-700 transition disabled:opacity-40 disabled:pointer-events-none">
+            ← <span id="prevBtnText">Previous 上一頁</span>
+          </button>
+          <button id="nextPageBtn" onclick="switchPage(state.page + 1)" class="flex-1 py-2.5 px-4 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-xs sm:text-sm font-bold text-white shadow-xs transition disabled:opacity-40 disabled:pointer-events-none">
+            <span id="nextBtnText">Next 下一頁</span> →
+          </button>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Page 6: HKDSE Multiple-Choice Practice Workspace -->
+    <div id="quizWorkspace" class="hidden max-w-4xl mx-auto"></div>
+  </main>
+
+  <script>
+    /**
+     * Application State
+     * Stores current page (1..6), bilingual toggle, grid snap, P.5 layer toggles, P.6 quiz state, and normalized vertex coordinates.
+     */
+    const state = {
+      page: 1,
+      bilingual: true,
+      snapToGrid: false,
+      draggingVertex: null,
+      // Normalized coordinates [0..1] relative to canvas width/height so resizing preserves triangle shape cleanly
+      normVertices: {
+        A: { x: 0.46, y: 0.20 },
+        B: { x: 0.24, y: 0.76 },
+        C: { x: 0.78, y: 0.76 }
+      },
+      // Pixel coordinates computed from normVertices & canvas size
+      vertices: {
+        A: { x: 260, y: 100 },
+        B: { x: 140, y: 360 },
+        C: { x: 440, y: 360 }
+      },
+      // P.5 Visibility Toggles
+      p5Layers: {
+        showI: true,
+        showO: true,
+        showG: true,
+        showH: true,
+        showIncircle: true,
+        showCircumcircle: true,
+        showEuler: true
+      },
+      // P.6 MC Quiz State
+      quiz: {
+        questions: [],
+        userAnswers: {},
+        submitted: false,
+        warning: false,
+        round: 0
+      }
+    };
+
+    const i18n = {
+      title: { en: 'Four Centres of a Triangle', zh: '三角形的四心' },
+      subtitle: {
+        en: 'Interactive Geometry Simulation — Drag vertices A, B, C to explore properties & relationships',
+        zh: '互動幾何模擬 — 拖動頂點 A、B、C 探究四心的性質及相互關係'
+      },
+      tabs: {
+        1: { en: 'P.1 Incentre', zh: '內心' },
+        2: { en: 'P.2 Circumcentre', zh: '外心' },
+        3: { en: 'P.3 Centroid', zh: '形心' },
+        4: { en: 'P.4 Orthocentre', zh: '垂心' },
+        5: { en: 'P.5 All 4 Centres', zh: '四心總覽' },
+        6: { en: 'P.6 MC Quiz', zh: '選擇題測驗' }
+      },
+      presets: {
+        label: { en: 'Triangle:', zh: '三角形：' },
+        acute: { en: 'Acute', zh: '銳角' },
+        right: { en: 'Right', zh: '直角' },
+        obtuse: { en: 'Obtuse', zh: '鈍角' },
+        isosceles: { en: 'Isosceles', zh: '等腰' },
+        equilateral: { en: 'Equilateral', zh: '等邊' },
+        reset: { en: 'Reset', zh: '重設' }
+      },
+      dragHint: { en: 'Drag A, B, or C', zh: '拖動頂點 A、B 或 C' },
+      prev: { en: 'Previous', zh: '上一頁' },
+      next: { en: 'Next', zh: '下一頁' }
+    };
+
+    /**
+     * HKDSE S.3 Mathematics MC Question Bank (40 Questions Total)
+     * - 20 Level 1 Questions (Basic definitions, locations & direct properties)
+     * - 10 Level 2 Questions (Multi-step deductive & coordinate geometry)
+     * - 10 Level 3 Questions (HKDSE Paper 2 exam-style synthesis questions)
+     */
+    const MC_QUESTION_BANK = [
+      // ==================== LEVEL 1 (20 Questions) ====================
+      {
+        id: 'L1-01',
+        level: 1,
+        q: {
+          en: 'Which of the following is the point of intersection of the three perpendicular bisectors of a triangle?',
+          zh: '三角形三條邊的垂直平分線的交點稱為下列哪一項？'
+        },
+        options: [
+          { en: 'Incentre', zh: '內心' },
+          { en: 'Circumcentre', zh: '外心' },
+          { en: 'Centroid', zh: '形心' },
+          { en: 'Orthocentre', zh: '垂心' }
+        ],
+        ans: 1,
+        exp: {
+          en: 'The circumcentre (O) is the intersection of the three perpendicular bisectors of the sides of a triangle.',
+          zh: '外心 (O) 是三角形三條邊的垂直平分線的交點。'
+        }
+      },
+      {
+        id: 'L1-02',
+        level: 1,
+        q: {
+          en: 'Which of the following centres of a triangle is equidistant from all three sides of the triangle?',
+          zh: '三角形的哪一個中心與三角形的三條邊等距？'
+        },
+        options: [
+          { en: 'Incentre', zh: '內心' },
+          { en: 'Circumcentre', zh: '外心' },
+          { en: 'Centroid', zh: '形心' },
+          { en: 'Orthocentre', zh: '垂心' }
+        ],
+        ans: 0,
+        exp: {
+          en: 'The incentre (I) is the centre of the inscribed circle, so its perpendicular distances to all three sides equal the inradius r.',
+          zh: '內心 (I) 是內切圓的圓心，因此它到三邊的垂直距離均等於內切圓半徑 r。'
+        }
+      },
+      {
+        id: 'L1-03',
+        level: 1,
+        q: {
+          en: 'Which of the following centres of a triangle is equidistant from all three vertices of the triangle?',
+          zh: '三角形的哪一個中心與三角形的三個頂點等距？'
+        },
+        options: [
+          { en: 'Incentre', zh: '內心' },
+          { en: 'Circumcentre', zh: '外心' },
+          { en: 'Centroid', zh: '形心' },
+          { en: 'Orthocentre', zh: '垂心' }
+        ],
+        ans: 1,
+        exp: {
+          en: 'The circumcentre (O) is the centre of the circumscribed circle passing through all three vertices, so OA = OB = OC = R.',
+          zh: '外心 (O) 是通過三個頂點的外接圓圓心，因此 OA = OB = OC = R。'
+        }
+      },
+      {
+        id: 'L1-04',
+        level: 1,
+        q: {
+          en: 'The centroid of a triangle is the point of intersection of its three ______.',
+          zh: '三角形的形心是三條 ______ 的交點。'
+        },
+        options: [
+          { en: 'altitudes', zh: '高線' },
+          { en: 'angle bisectors', zh: '角平分線' },
+          { en: 'medians', zh: '中線' },
+          { en: 'perpendicular bisectors', zh: '垂直平分線' }
+        ],
+        ans: 2,
+        exp: {
+          en: 'A median joins a vertex to the midpoint of the opposite side, and the three medians intersect at the centroid (G).',
+          zh: '中線連接頂點與對邊中點，三條中線相交於形心 (G)。'
+        }
+      },
+      {
+        id: 'L1-05',
+        level: 1,
+        q: {
+          en: 'The orthocentre of a triangle is the point of intersection of its three ______.',
+          zh: '三角形的垂心是三條 ______ 的交點。'
+        },
+        options: [
+          { en: 'altitudes', zh: '高線' },
+          { en: 'medians', zh: '中線' },
+          { en: 'angle bisectors', zh: '角平分線' },
+          { en: 'perpendicular bisectors', zh: '垂直平分線' }
+        ],
+        ans: 0,
+        exp: {
+          en: 'The orthocentre (H) is the point of intersection of the three altitudes (or their extensions) of a triangle.',
+          zh: '垂心 (H) 是三角形三條高線（或其延長線）的交點。'
+        }
+      },
+      {
+        id: 'L1-06',
+        level: 1,
+        q: {
+          en: 'Which of the following centres MUST lie inside an obtuse-angled triangle?  I. Incentre   II. Circumcentre   III. Centroid   IV. Orthocentre',
+          zh: '下列哪些中心必定位於鈍角三角形的內部？  I. 內心   II. 外心   III. 形心   IV. 垂心'
+        },
+        options: [
+          { en: 'I and II only', zh: '只有 I 及 II' },
+          { en: 'I and III only', zh: '只有 I 及 III' },
+          { en: 'II and IV only', zh: '只有 II 及 IV' },
+          { en: 'III and IV only', zh: '只有 III 及 IV' }
+        ],
+        ans: 1,
+        exp: {
+          en: 'Incentre (I) and centroid (G) ALWAYS lie inside any triangle, whereas circumcentre (O) and orthocentre (H) lie outside an obtuse-angled triangle.',
+          zh: '內心 (I) 和形心 (G) 永遠位於任何三角形內部；而鈍角三角形的外心 (O) 和垂心 (H) 則位於三角形外部。'
+        }
+      },
+      {
+        id: 'L1-07',
+        level: 1,
+        q: {
+          en: 'For a right-angled triangle, where does its orthocentre lie?',
+          zh: '對於直角三角形，它的垂心位於哪裏？'
+        },
+        options: [
+          { en: 'Inside the triangle', zh: '三角形內部' },
+          { en: 'Outside the triangle', zh: '三角形外部' },
+          { en: 'At the mid-point of the hypotenuse', zh: '斜邊的中點' },
+          { en: 'At the vertex of the right angle', zh: '直角的頂點上' }
+        ],
+        ans: 3,
+        exp: {
+          en: 'In a right-angled triangle, the two legs are themselves altitudes meeting at the right-angled vertex, so the orthocentre is at the right-angled vertex.',
+          zh: '在直角三角形中，兩條直角邊本身就是高線並相交於直角頂點，因此垂心位於直角的頂點上。'
+        }
+      },
+      {
+        id: 'L1-08',
+        level: 1,
+        q: {
+          en: 'For a right-angled triangle, where does its circumcentre lie?',
+          zh: '對於直角三角形，它的外心位於哪裏？'
+        },
+        options: [
+          { en: 'Inside the triangle', zh: '三角形內部' },
+          { en: 'Outside the triangle', zh: '三角形外部' },
+          { en: 'At the mid-point of the hypotenuse', zh: '斜邊的中點' },
+          { en: 'At the vertex of the right angle', zh: '直角的頂點上' }
+        ],
+        ans: 2,
+        exp: {
+          en: 'By the converse of angle in a semi-circle, the hypotenuse is a diameter of the circumcircle, so the circumcentre is the mid-point of the hypotenuse.',
+          zh: '根據半圓上的圓周角逆定理，直角三角形的斜邊是外接圓的直徑，因此外心位於斜邊的中點。'
+        }
+      },
+      {
+        id: 'L1-09',
+        level: 1,
+        q: {
+          en: 'In an obtuse-angled triangle, which of the following centres lie OUTSIDE the triangle?',
+          zh: '在鈍角三角形中，下列哪組中心位於三角形的外部？'
+        },
+        options: [
+          { en: 'Incentre and centroid', zh: '內心與形心' },
+          { en: 'Circumcentre and centroid', zh: '外心與形心' },
+          { en: 'Circumcentre and orthocentre', zh: '外心與垂心' },
+          { en: 'Incentre and orthocentre', zh: '內心與垂心' }
+        ],
+        ans: 2,
+        exp: {
+          en: 'For an obtuse-angled triangle, both the circumcentre (O) and the orthocentre (H) lie outside the triangle.',
+          zh: '在鈍角三角形中，外心 (O) 和垂心 (H) 兩者均位於三角形外部。'
+        }
+      },
+      {
+        id: 'L1-10',
+        level: 1,
+        q: {
+          en: 'In an equilateral triangle, how many of the four centres (incentre, circumcentre, centroid, orthocentre) coincide at the same point?',
+          zh: '在等邊三角形中，四心（內心、外心、形心、垂心）中有多少個重合於同一點？'
+        },
+        options: [
+          { en: '2', zh: '2 個' },
+          { en: '3', zh: '3 個' },
+          { en: 'All 4', zh: '全部 4 個' },
+          { en: 'None', zh: '沒有重合' }
+        ],
+        ans: 2,
+        exp: {
+          en: 'In an equilateral triangle, each angle bisector is also a perpendicular bisector, median, and altitude, so all 4 centres coincide.',
+          zh: '在等邊三角形中，每條角平分線同時也是垂直平分線、中線及高線，因此四心完全重合於同一點。'
+        }
+      },
+      {
+        id: 'L1-11',
+        level: 1,
+        q: {
+          en: 'In △ABC, AD is a median and G is the centroid of △ABC. If GD = 4 cm, find the length of AG.',
+          zh: '在 △ABC 中，AD 是中線且 G 是 △ABC 的形心。若 GD = 4 cm，求 AG 的長度。'
+        },
+        options: [
+          { en: '2 cm', zh: '2 cm' },
+          { en: '4 cm', zh: '4 cm' },
+          { en: '6 cm', zh: '6 cm' },
+          { en: '8 cm', zh: '8 cm' }
+        ],
+        ans: 3,
+        exp: {
+          en: 'The centroid G divides each median in the ratio AG : GD = 2 : 1. Thus AG = 2 × 4 = 8 cm.',
+          zh: '形心 G 把中線分成 AG : GD = 2 : 1，因此 AG = 2 × 4 = 8 cm。'
+        }
+      },
+      {
+        id: 'L1-12',
+        level: 1,
+        q: {
+          en: 'In △ABC, BE is a median of length 15 cm and G is the centroid of △ABC. Find the length of BG.',
+          zh: '在 △ABC 中，中線 BE 的長度為 15 cm，而 G 是 △ABC 的形心。求 BG 的長度。'
+        },
+        options: [
+          { en: '5 cm', zh: '5 cm' },
+          { en: '7.5 cm', zh: '7.5 cm' },
+          { en: '10 cm', zh: '10 cm' },
+          { en: '12 cm', zh: '12 cm' }
+        ],
+        ans: 2,
+        exp: {
+          en: 'Since BG : GE = 2 : 1, BG = (2/3) BE = (2/3) × 15 = 10 cm.',
+          zh: '由於 BG : GE = 2 : 1，故 BG = (2/3) BE = (2/3) × 15 = 10 cm。'
+        }
+      },
+      {
+        id: 'L1-13',
+        level: 1,
+        q: {
+          en: 'The coordinates of the vertices of △ABC are A(2, 5), B(−4, 1) and C(8, 3). Find the coordinates of the centroid of △ABC.',
+          zh: '△ABC 的頂點坐標分別為 A(2, 5)、B(−4, 1) 及 C(8, 3)。求 △ABC 的形心坐標。'
+        },
+        options: [
+          { en: '(2, 3)', zh: '(2, 3)' },
+          { en: '(3, 4.5)', zh: '(3, 4.5)' },
+          { en: '(6, 9)', zh: '(6, 9)' },
+          { en: '(1, 2)', zh: '(1, 2)' }
+        ],
+        ans: 0,
+        exp: {
+          en: 'Centroid G = ((2 + (−4) + 8)/3, (5 + 1 + 3)/3) = (6/3, 9/3) = (2, 3).',
+          zh: '形心 G = ((2 + (−4) + 8)/3, (5 + 1 + 3)/3) = (6/3, 9/3) = (2, 3)。'
+        }
+      },
+      {
+        id: 'L1-14',
+        level: 1,
+        q: {
+          en: 'In △ABC, I is the incentre. If ∠IAB = 25° and ∠IBC = 30°, find ∠ICA.',
+          zh: '在 △ABC 中，I 是內心。若 ∠IAB = 25° 及 ∠IBC = 30°，求 ∠ICA。'
+        },
+        options: [
+          { en: '25°', zh: '25°' },
+          { en: '30°', zh: '30°' },
+          { en: '35°', zh: '35°' },
+          { en: '70°', zh: '70°' }
+        ],
+        ans: 2,
+        exp: {
+          en: 'AI, BI, CI bisect ∠A, ∠B, ∠C. So ∠CAB = 50° and ∠ABC = 60°, giving ∠ACB = 180° − 50° − 60° = 70°. Thus ∠ICA = 70° ÷ 2 = 35°.',
+          zh: 'AI、BI、CI 分別平分 ∠A、∠B、∠C，故 ∠CAB = 50° 及 ∠ABC = 60°，得 ∠ACB = 180° − 50° − 60° = 70°。因此 ∠ICA = 70° ÷ 2 = 35°。'
+        }
+      },
+      {
+        id: 'L1-15',
+        level: 1,
+        q: {
+          en: 'In △ABC, O is the circumcentre. If OA = 7 cm, find OB + OC.',
+          zh: '在 △ABC 中，O 是外心。若 OA = 7 cm，求 OB + OC。'
+        },
+        options: [
+          { en: '7 cm', zh: '7 cm' },
+          { en: '10.5 cm', zh: '10.5 cm' },
+          { en: '14 cm', zh: '14 cm' },
+          { en: '21 cm', zh: '21 cm' }
+        ],
+        ans: 2,
+        exp: {
+          en: 'Since O is the circumcentre, OA = OB = OC = 7 cm. Therefore OB + OC = 7 + 7 = 14 cm.',
+          zh: '由於 O 是外心，OA = OB = OC = 7 cm，因此 OB + OC = 7 + 7 = 14 cm。'
+        }
+      },
+      {
+        id: 'L1-16',
+        level: 1,
+        q: {
+          en: 'In △ABC, the three medians intersect at G. If the area of △ABC is 36 cm², find the area of △GBC.',
+          zh: '在 △ABC 中，三條中線相交於 G。若 △ABC 的面積為 36 cm²，求 △GBC 的面積。'
+        },
+        options: [
+          { en: '6 cm²', zh: '6 cm²' },
+          { en: '9 cm²', zh: '9 cm²' },
+          { en: '12 cm²', zh: '12 cm²' },
+          { en: '18 cm²', zh: '18 cm²' }
+        ],
+        ans: 2,
+        exp: {
+          en: 'The three medians divide △ABC into 6 smaller triangles of equal area, and △GBC consists of 2 of them: Area(△GBC) = (1/3) × 36 = 12 cm².',
+          zh: '三條中線把 △ABC 分成 6 個等面積的小三角形，而 △GBC 佔其中 2 個，故面積 = (1/3) × 36 = 12 cm²。'
+        }
+      },
+      {
+        id: 'L1-17',
+        level: 1,
+        q: {
+          en: 'In △ABC, AB = AC (with AB ≠ BC). Which of the following statements MUST be true?',
+          zh: '在 △ABC 中，AB = AC（且 AB ≠ BC）。下列哪項敘述必定正確？'
+        },
+        options: [
+          { en: 'I, O, G and H coincide at one point', zh: 'I、O、G 和 H 重合於同一點' },
+          { en: 'I, O, G and H are collinear', zh: 'I、O、G 和 H 四點共線' },
+          { en: 'O lies outside △ABC', zh: 'O 位於 △ABC 外部' },
+          { en: 'H lies at vertex A', zh: 'H 位於頂點 A 上' }
+        ],
+        ans: 1,
+        exp: {
+          en: 'In an isosceles triangle with AB = AC, the axis of symmetry is simultaneously the angle bisector, median, altitude, and perpendicular bisector, so I, O, G, H are collinear.',
+          zh: '在等腰三角形（AB = AC）中，對稱軸同時是角平分線、中線、高線及垂直平分線，因此四心 I、O、G、H 必共線。'
+        }
+      },
+      {
+        id: 'L1-18',
+        level: 1,
+        q: {
+          en: 'The perimeter of △ABC is 24 cm and the radius of its inscribed circle is 3 cm. Find the area of △ABC.',
+          zh: '△ABC 的周界為 24 cm，而其內切圓半徑為 3 cm。求 △ABC 的面積。'
+        },
+        options: [
+          { en: '18 cm²', zh: '18 cm²' },
+          { en: '36 cm²', zh: '36 cm²' },
+          { en: '48 cm²', zh: '48 cm²' },
+          { en: '72 cm²', zh: '72 cm²' }
+        ],
+        ans: 1,
+        exp: {
+          en: 'Area of △ABC = (1/2) × r × perimeter = (1/2) × 3 × 24 = 36 cm².',
+          zh: '△ABC 面積 = (1/2) × r × 周界 = (1/2) × 3 × 24 = 36 cm²。'
+        }
+      },
+      {
+        id: 'L1-19',
+        level: 1,
+        q: {
+          en: 'In △ABC, ∠A = 50°, ∠B = 60° and ∠C = 70°. Which of the following is true about its circumcentre O and orthocentre H?',
+          zh: '在 △ABC 中，∠A = 50°、∠B = 60° 及 ∠C = 70°。下列哪項關於其外心 O 及垂心 H 的描述正確？'
+        },
+        options: [
+          { en: 'Both O and H lie inside △ABC', zh: 'O 和 H 均位於 △ABC 內部' },
+          { en: 'Both O and H lie outside △ABC', zh: 'O 和 H 均位於 △ABC 外部' },
+          { en: 'O lies inside △ABC while H lies outside', zh: 'O 位於內部而 H 位於外部' },
+          { en: 'H lies inside △ABC while O lies outside', zh: 'H 位於內部而 O 位於外部' }
+        ],
+        ans: 0,
+        exp: {
+          en: 'Since all three interior angles are less than 90°, △ABC is an acute-angled triangle, so both O and H lie inside △ABC.',
+          zh: '由於三個內角均小於 90°，△ABC 是銳角三角形，因此外心 O 和垂心 H 均位於三角形內部。'
+        }
+      },
+      {
+        id: 'L1-20',
+        level: 1,
+        q: {
+          en: 'The lengths of the three sides of a right-angled triangle are 6 cm, 8 cm and 10 cm. Find the radius of its circumscribed circle.',
+          zh: '某直角三角形的三邊長度分別為 6 cm、8 cm 及 10 cm。求其外接圓的半徑。'
+        },
+        options: [
+          { en: '2 cm', zh: '2 cm' },
+          { en: '3 cm', zh: '3 cm' },
+          { en: '4 cm', zh: '4 cm' },
+          { en: '5 cm', zh: '5 cm' }
+        ],
+        ans: 3,
+        exp: {
+          en: 'The hypotenuse is 10 cm (diameter of the circumcircle). Hence the circumradius R = 10 ÷ 2 = 5 cm.',
+          zh: '直角三角形的斜邊長 10 cm（即外接圓直徑），因此外接圓半徑 R = 10 ÷ 2 = 5 cm。'
+        }
+      },
+
+      // ==================== LEVEL 2 (10 Questions) ====================
+      {
+        id: 'L2-01',
+        level: 2,
+        q: {
+          en: 'In △ABC, I is the incentre. If ∠BAC = 64°, find ∠BIC.',
+          zh: '在 △ABC 中，I 是內心。若 ∠BAC = 64°，求 ∠BIC。'
+        },
+        options: [
+          { en: '116°', zh: '116°' },
+          { en: '122°', zh: '122°' },
+          { en: '128°', zh: '128°' },
+          { en: '148°', zh: '148°' }
+        ],
+        ans: 1,
+        exp: {
+          en: '∠ABC + ∠ACB = 180° − 64° = 116°. Since BI and CI bisect ∠ABC and ∠ACB, ∠IBC + ∠ICB = 116° ÷ 2 = 58°. Thus ∠BIC = 180° − 58° = 122°.',
+          zh: '∠ABC + ∠ACB = 180° − 64° = 116°。因 BI 和 CI 平分 ∠ABC 和 ∠ACB，故 ∠IBC + ∠ICB = 116° ÷ 2 = 58°，得 ∠BIC = 180° − 58° = 122°。'
+        }
+      },
+      {
+        id: 'L2-02',
+        level: 2,
+        q: {
+          en: 'In △ABC, I is the incentre. If ∠BIC = 130°, find ∠BAC.',
+          zh: '在 △ABC 中，I 是內心。若 ∠BIC = 130°，求 ∠BAC。'
+        },
+        options: [
+          { en: '50°', zh: '50°' },
+          { en: '65°', zh: '65°' },
+          { en: '80°', zh: '80°' },
+          { en: '100°', zh: '100°' }
+        ],
+        ans: 2,
+        exp: {
+          en: 'Using ∠BIC = 90° + (1/2)∠BAC, we have 130° = 90° + (1/2)∠BAC ⇒ (1/2)∠BAC = 40° ⇒ ∠BAC = 80°.',
+          zh: '利用性質 ∠BIC = 90° + (1/2)∠BAC，得 130° = 90° + (1/2)∠BAC ⇒ (1/2)∠BAC = 40° ⇒ ∠BAC = 80°。'
+        }
+      },
+      {
+        id: 'L2-03',
+        level: 2,
+        q: {
+          en: 'The lengths of the three sides of a right-angled triangle are 5 cm, 12 cm and 13 cm. Find the radius of its inscribed circle.',
+          zh: '某直角三角形的三邊長度分別為 5 cm、12 cm 及 13 cm。求其內切圓的半徑。'
+        },
+        options: [
+          { en: '2 cm', zh: '2 cm' },
+          { en: '2.5 cm', zh: '2.5 cm' },
+          { en: '6 cm', zh: '6 cm' },
+          { en: '6.5 cm', zh: '6.5 cm' }
+        ],
+        ans: 0,
+        exp: {
+          en: 'Area = (1/2) × 5 × 12 = 30 cm², and perimeter = 5 + 12 + 13 = 30 cm. Using Area = (1/2) × r × perimeter: 30 = (1/2) × r × 30 ⇒ r = 2 cm.',
+          zh: '三角形面積 = (1/2) × 5 × 12 = 30 cm²，周界 = 5 + 12 + 13 = 30 cm。代入面積 = (1/2) × r × 周界，得 30 = 15r ⇒ r = 2 cm。'
+        }
+      },
+      {
+        id: 'L2-04',
+        level: 2,
+        q: {
+          en: 'The coordinates of A, B and C are (0, 0), (8, 0) and (0, 6) respectively. Find the coordinates of the circumcentre of △ABC.',
+          zh: 'A、B 及 C 的坐標分別為 (0, 0)、(8, 0) 及 (0, 6)。求 △ABC 的外心坐標。'
+        },
+        options: [
+          { en: '(0, 0)', zh: '(0, 0)' },
+          { en: '(3, 4)', zh: '(3, 4)' },
+          { en: '(4, 3)', zh: '(4, 3)' },
+          { en: '(8/3, 2)', zh: '(8/3, 2)' }
+        ],
+        ans: 2,
+        exp: {
+          en: 'Since AB lies on the x-axis and AC lies on the y-axis, ∠BAC = 90° and BC is the hypotenuse. The circumcentre is the mid-point of BC = ((8 + 0)/2, (0 + 6)/2) = (4, 3).',
+          zh: '由於 AB 在 x 軸上而 AC 在 y 軸上，∠BAC = 90°，故 BC 為斜邊。外心位於斜邊 BC 的中點 = ((8 + 0)/2, (0 + 6)/2) = (4, 3)。'
+        }
+      },
+      {
+        id: 'L2-05',
+        level: 2,
+        q: {
+          en: 'The coordinates of P, Q and R are (2, 1), (10, 1) and (6, 7) respectively. Find the x-coordinate of the orthocentre of △PQR.',
+          zh: 'P、Q 及 R 的坐標分別為 (2, 1)、(10, 1) 及 (6, 7)。求 △PQR 的垂心的 x 坐標。'
+        },
+        options: [
+          { en: '2', zh: '2' },
+          { en: '4', zh: '4' },
+          { en: '6', zh: '6' },
+          { en: '8', zh: '8' }
+        ],
+        ans: 2,
+        exp: {
+          en: 'Since PQ is a horizontal line (y = 1), the altitude from R(6, 7) to PQ is the vertical line x = 6. As the orthocentre lies on every altitude, its x-coordinate is 6.',
+          zh: '由於 PQ 是水平線（y = 1），由 R(6, 7) 向 PQ 所作的高線為鉛垂線 x = 6。垂心必在所有高線上，故其 x 坐標為 6。'
+        }
+      },
+      {
+        id: 'L2-06',
+        level: 2,
+        q: {
+          en: 'In △ABC, medians BD and CE intersect at G (where D lies on AC and E lies on AB). If the area of △GDE is 5 cm², find the area of △ABC.',
+          zh: '在 △ABC 中，中線 BD 與 CE 相交於 G（其中 D 在 AC 上，E 在 AB 上）。若 △GDE 的面積為 5 cm²，求 △ABC 的面積。'
+        },
+        options: [
+          { en: '30 cm²', zh: '30 cm²' },
+          { en: '40 cm²', zh: '40 cm²' },
+          { en: '45 cm²', zh: '45 cm²' },
+          { en: '60 cm²', zh: '60 cm²' }
+        ],
+        ans: 3,
+        exp: {
+          en: 'By the mid-point theorem, DE ∥ BC and DE : BC = 1 : 2. Thus △GDE ~ △GBC with area ratio 1² : 2² = 1 : 4, so Area(△GBC) = 4 × 5 = 20 cm². Hence Area(△ABC) = 3 × 20 = 60 cm².',
+          zh: '由中點定理，DE ∥ BC 且 DE : BC = 1 : 2，故 △GDE ~ △GBC，面積比為 1² : 2² = 1 : 4，得 △GBC 面積 = 4 × 5 = 20 cm²。因此 △ABC 面積 = 3 × 20 = 60 cm²。'
+        }
+      },
+      {
+        id: 'L2-07',
+        level: 2,
+        q: {
+          en: 'In △ABC, AB = AC = 13 cm and BC = 10 cm. G is the centroid of △ABC. Find the length of AG.',
+          zh: '在 △ABC 中，AB = AC = 13 cm 及 BC = 10 cm。G 是 △ABC 的形心。求 AG 的長度。'
+        },
+        options: [
+          { en: '4 cm', zh: '4 cm' },
+          { en: '6 cm', zh: '6 cm' },
+          { en: '8 cm', zh: '8 cm' },
+          { en: '9 cm', zh: '9 cm' }
+        ],
+        ans: 2,
+        exp: {
+          en: 'Let M be the mid-point of BC. Then BM = 5 cm and AM ⊥ BC. By Pythagoras’ theorem, AM = √(13² − 5²) = 12 cm. Since G is the centroid, AG = (2/3) AM = (2/3) × 12 = 8 cm.',
+          zh: '設 M 為 BC 的中點，則 BM = 5 cm 且 AM ⊥ BC。由畢氏定理，AM = √(13² − 5²) = 12 cm。因 G 為形心，AG = (2/3) AM = (2/3) × 12 = 8 cm。'
+        }
+      },
+      {
+        id: 'L2-08',
+        level: 2,
+        q: {
+          en: 'The coordinates of A and B are (1, 2) and (7, 2) respectively. If G(5, 4) is the centroid of △ABC, find the coordinates of C.',
+          zh: 'A 及 B 的坐標分別為 (1, 2) 及 (7, 2)。若 G(5, 4) 是 △ABC 的形心，求 C 的坐標。'
+        },
+        options: [
+          { en: '(4, 3)', zh: '(4, 3)' },
+          { en: '(6, 6)', zh: '(6, 6)' },
+          { en: '(7, 8)', zh: '(7, 8)' },
+          { en: '(13, 10)', zh: '(13, 10)' }
+        ],
+        ans: 2,
+        exp: {
+          en: '(1 + 7 + x_C)/3 = 5 ⇒ x_C = 15 − 8 = 7; (2 + 2 + y_C)/3 = 4 ⇒ y_C = 12 − 4 = 8. Thus C = (7, 8).',
+          zh: '(1 + 7 + x_C)/3 = 5 ⇒ x_C = 15 − 8 = 7；(2 + 2 + y_C)/3 = 4 ⇒ y_C = 12 − 4 = 8。故 C = (7, 8)。'
+        }
+      },
+      {
+        id: 'L2-09',
+        level: 2,
+        q: {
+          en: 'In △ABC, O is the circumcentre and lies inside △ABC. If ∠OAB = 28° and ∠OAC = 34°, find ∠BOC.',
+          zh: '在 △ABC 中，O 是外心且位於 △ABC 內部。若 ∠OAB = 28° 及 ∠OAC = 34°，求 ∠BOC。'
+        },
+        options: [
+          { en: '62°', zh: '62°' },
+          { en: '118°', zh: '118°' },
+          { en: '124°', zh: '124°' },
+          { en: '146°', zh: '146°' }
+        ],
+        ans: 2,
+        exp: {
+          en: '∠BAC = 28° + 34° = 62°. Since O is the circumcentre (centre of circumcircle), ∠BOC = 2∠BAC = 2 × 62° = 124°.',
+          zh: '∠BAC = 28° + 34° = 62°。由於 O 是外接圓圓心，圓心角為圓周角的兩倍，故 ∠BOC = 2∠BAC = 2 × 62° = 124°。'
+        }
+      },
+      {
+        id: 'L2-10',
+        level: 2,
+        q: {
+          en: 'Which of the following statements about △ABC MUST be true?  I. If the circumcentre lies on BC, then ∠BAC = 90°.  II. If the orthocentre lies at A, then ∠BAC = 90°.  III. If the centroid lies on BC, then ∠BAC = 90°.',
+          zh: '下列哪些關於 △ABC 的敘述必定正確？  I. 若外心位於 BC 上，則 ∠BAC = 90°。  II. 若垂心位於 A 點，則 ∠BAC = 90°。  III. 若形心位於 BC 上，則 ∠BAC = 90°。'
+        },
+        options: [
+          { en: 'I and II only', zh: '只有 I 及 II' },
+          { en: 'I and III only', zh: '只有 I 及 III' },
+          { en: 'II and III only', zh: '只有 II 及 III' },
+          { en: 'I, II and III', zh: 'I、II 及 III' }
+        ],
+        ans: 0,
+        exp: {
+          en: 'I is true (BC is a diameter of the circumcircle). II is true (altitudes from B and C meet at A, so AB ⊥ AC). III is false because the centroid always lies strictly inside any triangle.',
+          zh: 'I 正確（BC 為外接圓直徑）；II 正確（由 B 和 C 作的高線交於 A，故 AB ⊥ AC）；III 錯誤，因為形心永遠嚴格位於三角形內部。'
+        }
+      },
+
+      // ==================== LEVEL 3 (10 Questions) ====================
+      {
+        id: 'L3-01',
+        level: 3,
+        q: {
+          en: 'The coordinates of A, B and C are (0, 6), (0, 0) and (8, 0) respectively. Find the coordinates of the incentre of △ABC.',
+          zh: 'A、B 及 C 的坐標分別為 (0, 6)、(0, 0) 及 (8, 0)。求 △ABC 的內心坐標。'
+        },
+        options: [
+          { en: '(2, 2)', zh: '(2, 2)' },
+          { en: '(3, 3)', zh: '(3, 3)' },
+          { en: '(4, 3)', zh: '(4, 3)' },
+          { en: '(8/3, 2)', zh: '(8/3, 2)' }
+        ],
+        ans: 0,
+        exp: {
+          en: '△ABC is right-angled at B(0, 0) with AB = 6, BC = 8 and hypotenuse AC = √(6² + 8²) = 10. Area = (1/2)(6)(8) = 24 and perimeter = 24, so inradius r = 2 × 24 / 24 = 2. Since I is at distance r = 2 from both axes in Quadrant I, I = (2, 2).',
+          zh: '△ABC 在 B(0, 0) 處為直角，AB = 6，BC = 8，斜邊 AC = √(6² + 8²) = 10。面積 = 24，周界 = 24，故內切圓半徑 r = 2。因內心在第一象限且距兩軸均為 2 單位，故 I = (2, 2)。'
+        }
+      },
+      {
+        id: 'L3-02',
+        level: 3,
+        q: {
+          en: 'Let O be the origin. The coordinates of P and Q are (12, 0) and (0, 5) respectively. Find the distance between the circumcentre and the orthocentre of △OPQ.',
+          zh: '設 O 為原點。P 及 Q 的坐標分別為 (12, 0) 及 (0, 5)。求 △OPQ 的外心與垂心之間的距離。'
+        },
+        options: [
+          { en: '5', zh: '5' },
+          { en: '6', zh: '6' },
+          { en: '6.5', zh: '6.5' },
+          { en: '13', zh: '13' }
+        ],
+        ans: 2,
+        exp: {
+          en: '△OPQ is right-angled at O(0, 0) with hypotenuse PQ = √(12² + 5²) = 13. The orthocentre is at O(0, 0), and the circumcentre C is the mid-point of PQ. Thus OC = circumradius R = 13 ÷ 2 = 6.5.',
+          zh: '△OPQ 在原點 O(0, 0) 處為直角，斜邊 PQ = √(12² + 5²) = 13。垂心位於 O(0, 0)，而外心 C 為斜邊 PQ 的中點，因此外心與垂心的距離 OC = 外接圓半徑 R = 13 ÷ 2 = 6.5。'
+        }
+      },
+      {
+        id: 'L3-03',
+        level: 3,
+        q: {
+          en: 'The coordinates of A, B and C are (2, 3), (10, 3) and (6, 11) respectively. Find the coordinates of the circumcentre of △ABC.',
+          zh: 'A、B 及 C 的坐標分別為 (2, 3)、(10, 3) 及 (6, 11)。求 △ABC 的外心坐標。'
+        },
+        options: [
+          { en: '(6, 5)', zh: '(6, 5)' },
+          { en: '(6, 6)', zh: '(6, 6)' },
+          { en: '(6, 7)', zh: '(6, 7)' },
+          { en: '(6, 17/3)', zh: '(6, 17/3)' }
+        ],
+        ans: 1,
+        exp: {
+          en: 'AB is horizontal with mid-point (6, 3), so its perpendicular bisector is x = 6. Let circumcentre O = (6, k). Using OA² = OC²: (6 − 2)² + (k − 3)² = (6 − 6)² + (k − 11)² ⇒ 16 + k² − 6k + 9 = k² − 22k + 121 ⇒ 16k = 96 ⇒ k = 6. Hence O = (6, 6).',
+          zh: 'AB 為水平線且中點為 (6, 3)，故其垂直平分線為 x = 6。設外心 O = (6, k)。由 OA² = OC² 得 (6 − 2)² + (k − 3)² = (6 − 6)² + (k − 11)² ⇒ 16 + k² − 6k + 9 = k² − 22k + 121 ⇒ 16k = 96 ⇒ k = 6。故 O = (6, 6)。'
+        }
+      },
+      {
+        id: 'L3-04',
+        level: 3,
+        q: {
+          en: 'The coordinates of A, B and C are (0, 4), (8, 4) and (2, 10) respectively. Find the coordinates of the orthocentre of △ABC.',
+          zh: 'A、B 及 C 的坐標分別為 (0, 4)、(8, 4) 及 (2, 10)。求 △ABC 的垂心坐標。'
+        },
+        options: [
+          { en: '(2, 4)', zh: '(2, 4)' },
+          { en: '(2, 6)', zh: '(2, 6)' },
+          { en: '(2, 8)', zh: '(2, 8)' },
+          { en: '(4, 6)', zh: '(4, 6)' }
+        ],
+        ans: 1,
+        exp: {
+          en: 'AB is horizontal (y = 4), so the altitude from C(2, 10) is x = 2. Slope of BC = (10 − 4)/(2 − 8) = −1, so the altitude from A(0, 4) to BC has slope 1 and equation y − 4 = 1(x − 0), i.e., y = x + 4. Substituting x = 2 gives y = 6, so H = (2, 6).',
+          zh: 'AB 為水平線（y = 4），故由 C(2, 10) 所作的高線為 x = 2。BC 的斜率 = (10 − 4)/(2 − 8) = −1，故由 A(0, 4) 向 BC 所作的高線斜率為 1，方程為 y = x + 4。代入 x = 2 得 y = 6，故垂心 H = (2, 6)。'
+        }
+      },
+      {
+        id: 'L3-05',
+        level: 3,
+        q: {
+          en: 'In △ABC, the orthocentre H, centroid G and circumcentre O lie on the Euler line with G between H and O such that HG : GO = 2 : 1. If H = (1, 9) and O = (7, 3), find the coordinates of G.',
+          zh: '在 △ABC 中，垂心 H、形心 G 及外心 O 共線（歐拉線），且 G 位於 H 與 O 之間並滿足 HG : GO = 2 : 1。若 H = (1, 9) 及 O = (7, 3)，求 G 的坐標。'
+        },
+        options: [
+          { en: '(3, 7)', zh: '(3, 7)' },
+          { en: '(4, 6)', zh: '(4, 6)' },
+          { en: '(5, 5)', zh: '(5, 5)' },
+          { en: '(6, 4)', zh: '(6, 4)' }
+        ],
+        ans: 2,
+        exp: {
+          en: 'G divides HO in the ratio 2 : 1. By the section formula, G = ((1×1 + 2×7)/(2 + 1), (1×9 + 2×3)/(2 + 1)) = (15/3, 15/3) = (5, 5).',
+          zh: 'G 把線段 HO 分成 2 : 1。由截點公式得 G = ((1×1 + 2×7)/(2 + 1), (1×9 + 2×3)/(2 + 1)) = (15/3, 15/3) = (5, 5)。'
+        }
+      },
+      {
+        id: 'L3-06',
+        level: 3,
+        q: {
+          en: 'In △ABC, AB = AC = 10 cm and BC = 12 cm. Find the radius of the inscribed circle of △ABC.',
+          zh: '在 △ABC 中，AB = AC = 10 cm 及 BC = 12 cm。求 △ABC 的內切圓半徑。'
+        },
+        options: [
+          { en: '2.5 cm', zh: '2.5 cm' },
+          { en: '3 cm', zh: '3 cm' },
+          { en: '3.75 cm', zh: '3.75 cm' },
+          { en: '4 cm', zh: '4 cm' }
+        ],
+        ans: 1,
+        exp: {
+          en: 'The altitude to BC has length √(10² − 6²) = 8 cm, so Area = (1/2) × 12 × 8 = 48 cm². Perimeter = 10 + 10 + 12 = 32 cm. Using Area = (1/2) × r × perimeter: 48 = 16r ⇒ r = 3 cm.',
+          zh: '底邊 BC 上的高為 √(10² − 6²) = 8 cm，故面積 = (1/2) × 12 × 8 = 48 cm²，周界 = 32 cm。代入面積 = (1/2) × r × 周界，得 48 = 16r ⇒ r = 3 cm。'
+        }
+      },
+      {
+        id: 'L3-07',
+        level: 3,
+        q: {
+          en: 'In △ABC, AB = AC = 10 cm and BC = 12 cm. Find the radius of the circumscribed circle of △ABC.',
+          zh: '在 △ABC 中，AB = AC = 10 cm 及 BC = 12 cm。求 △ABC 的外接圓半徑。'
+        },
+        options: [
+          { en: '5 cm', zh: '5 cm' },
+          { en: '6 cm', zh: '6 cm' },
+          { en: '6.25 cm', zh: '6.25 cm' },
+          { en: '8 cm', zh: '8 cm' }
+        ],
+        ans: 2,
+        exp: {
+          en: 'Let M be the mid-point of BC, so BM = 6 cm and AM = √(10² − 6²) = 8 cm. Circumcentre O lies on AM with OA = OB = R and OM = 8 − R. In △OBM, R² = 6² + (8 − R)² = 100 − 16R + R² ⇒ 16R = 100 ⇒ R = 6.25 cm.',
+          zh: '設 M 為 BC 中點，則 BM = 6 cm 且 AM = 8 cm。外心 O 在 AM 上，設 OA = OB = R，則 OM = 8 − R。在直角 △OBM 中，R² = 6² + (8 − R)² ⇒ 16R = 100 ⇒ R = 6.25 cm。'
+        }
+      },
+      {
+        id: 'L3-08',
+        level: 3,
+        q: {
+          en: 'In △ABC, G is the centroid. BG is produced to meet AC at E, and CG is produced to meet AB at F. If the area of quadrilateral AEGF is 14 cm², find the area of △ABC.',
+          zh: '在 △ABC 中，G 是形心。延長 BG 交 AC 於 E，並延長 CG 交 AB 於 F。若四邊形 AEGF 的面積為 14 cm²，求 △ABC 的面積。'
+        },
+        options: [
+          { en: '28 cm²', zh: '28 cm²' },
+          { en: '35 cm²', zh: '35 cm²' },
+          { en: '42 cm²', zh: '42 cm²' },
+          { en: '56 cm²', zh: '56 cm²' }
+        ],
+        ans: 2,
+        exp: {
+          en: 'The three medians divide △ABC into 6 smaller triangles of equal area k. Quadrilateral AEGF consists of 2 of these triangles (△AGE and △AGF), so 2k = 14 ⇒ k = 7 cm². Hence Area(△ABC) = 6 × 7 = 42 cm².',
+          zh: '三條中線把 △ABC 分成 6 個等面積的小三角形（設每個面積為 k）。四邊形 AEGF 由其中 2 個小三角形組成，故 2k = 14 ⇒ k = 7 cm²。因此 △ABC 面積 = 6 × 7 = 42 cm²。'
+        }
+      },
+      {
+        id: 'L3-09',
+        level: 3,
+        q: {
+          en: 'In △ABC, I is the incentre and O is the circumcentre. If ∠BIC = 115° and O lies inside △ABC, find ∠BOC.',
+          zh: '在 △ABC 中，I 是內心而 O 是外心。若 ∠BIC = 115° 且 O 位於 △ABC 內部，求 ∠BOC。'
+        },
+        options: [
+          { en: '50°', zh: '50°' },
+          { en: '100°', zh: '100°' },
+          { en: '115°', zh: '115°' },
+          { en: '130°', zh: '130°' }
+        ],
+        ans: 1,
+        exp: {
+          en: 'Since I is the incentre, ∠BIC = 90° + (1/2)∠BAC = 115° ⇒ ∠BAC = 50°. Since O is the circumcentre inside △ABC, ∠BOC = 2∠BAC = 2 × 50° = 100°.',
+          zh: '因 I 為內心，∠BIC = 90° + (1/2)∠BAC = 115° ⇒ ∠BAC = 50°。又因 O 為外心且在三角形內，圓心角 ∠BOC = 2∠BAC = 2 × 50° = 100°。'
+        }
+      },
+      {
+        id: 'L3-10',
+        level: 3,
+        q: {
+          en: 'The straight line 3x + 4y = 24 cuts the x-axis and the y-axis at A and B respectively. Let O be the origin. Find the coordinates of the incentre of △OAB.',
+          zh: '直線 3x + 4y = 24 分別與 x 軸及 y 軸相交於 A 及 B。設 O 為原點。求 △OAB 的內心坐標。'
+        },
+        options: [
+          { en: '(2, 2)', zh: '(2, 2)' },
+          { en: '(2.5, 2.5)', zh: '(2.5, 2.5)' },
+          { en: '(3, 3)', zh: '(3, 3)' },
+          { en: '(8/3, 2)', zh: '(8/3, 2)' }
+        ],
+        ans: 0,
+        exp: {
+          en: 'Setting y = 0 gives A(8, 0), and setting x = 0 gives B(0, 6). Thus △OAB is right-angled at O with OA = 8, OB = 6, AB = 10. Area = 24 and perimeter = 24, so inradius r = 2 × 24 / 24 = 2. Hence incentre I = (2, 2).',
+          zh: '代 y = 0 得 A(8, 0)，代 x = 0 得 B(0, 6)。故 △OAB 在原點 O 處為直角，OA = 8，OB = 6，AB = 10。面積 = 24，周界 = 24，得內切圓半徑 r = 2，因此內心坐標為 (2, 2)。'
+        }
+      }
+    ];
+
+    function t(obj) {
+      if (!obj) return '';
+      return state.bilingual ? `${obj.en} ${obj.zh}` : obj.en;
+    }
+
+    function setText(id, value) {
+      const el = document.getElementById(id);
+      if (el) el.textContent = value;
+    }
+
+    const canvas = document.getElementById('geoCanvas');
+    const ctx = canvas.getContext('2d');
+    const wrapper = document.getElementById('canvasWrapper');
+    let canvasW = 600;
+    let canvasH = 460;
+
+    /**
+     * Geometry Helper Functions
+     */
+    function dist(p1, p2) {
+      return Math.hypot(p1.x - p2.x, p1.y - p2.y);
+    }
+
+    function midpoint(p1, p2) {
+      return { x: (p1.x + p2.x) / 2, y: (p1.y + p2.y) / 2 };
+    }
+
+    // Orthogonal projection of point P onto infinite line AB
+    function projectPointOntoLine(P, A, B) {
+      const dx = B.x - A.x;
+      const dy = B.y - A.y;
+      const lenSq = dx * dx + dy * dy;
+      if (lenSq < 1e-6) return { x: A.x, y: A.y };
+      const u = ((P.x - A.x) * dx + (P.y - A.y) * dy) / lenSq;
+      return { x: A.x + u * dx, y: A.y + u * dy };
+    }
+
+    function computeTriangleGeometry() {
+      const { A, B, C } = state.vertices;
+      const a = dist(B, C);
+      const b = dist(A, C);
+      const c = dist(A, B);
+      const perimeter = a + b + c;
+      const s = perimeter / 2;
+
+      // Twice signed area
+      const cross = (B.x - A.x) * (C.y - A.y) - (C.x - A.x) * (B.y - A.y);
+      const area = Math.abs(cross) / 2;
+
+      // Interior angles in degrees
+      const cosA = Math.max(-1, Math.min(1, (b * b + c * c - a * a) / (2 * b * c)));
+      const cosB = Math.max(-1, Math.min(1, (a * a + c * c - b * b) / (2 * a * c)));
+      const angA = (Math.acos(cosA) * 180) / Math.PI;
+      const angB = (Math.acos(cosB) * 180) / Math.PI;
+      const angC = 180 - angA - angB;
+
+      // Triangle type classification
+      const maxAng = Math.max(angA, angB, angC);
+      let triType = 'acute';
+      let rightVertex = null;
+      if (Math.abs(angA - 90) < 0.65) { triType = 'right'; rightVertex = 'A'; }
+      else if (Math.abs(angB - 90) < 0.65) { triType = 'right'; rightVertex = 'B'; }
+      else if (Math.abs(angC - 90) < 0.65) { triType = 'right'; rightVertex = 'C'; }
+      else if (maxAng > 90.65) { triType = 'obtuse'; }
+
+      // Check Isosceles / Equilateral
+      const tol = 3.5;
+      const isEquilateral = Math.abs(a - b) < tol && Math.abs(b - c) < tol;
+      const isIsosceles = isEquilateral || Math.abs(a - b) < tol || Math.abs(b - c) < tol || Math.abs(a - c) < tol;
+
+      // 1. Incentre I & Inradius r
+      const I = {
+        x: (a * A.x + b * B.x + c * C.x) / perimeter,
+        y: (a * A.y + b * B.y + c * C.y) / perimeter
+      };
+      const r = area / s;
+      const touchBC = projectPointOntoLine(I, B, C);
+      const touchAC = projectPointOntoLine(I, A, C);
+      const touchAB = projectPointOntoLine(I, A, B);
+
+      // 2. Circumcentre O & Circumradius R
+      const D = 2 * (A.x * (B.y - C.y) + B.x * (C.y - A.y) + C.x * (A.y - B.y));
+      const A2 = A.x * A.x + A.y * A.y;
+      const B2 = B.x * B.x + B.y * B.y;
+      const C2 = C.x * C.x + C.y * C.y;
+      const O = {
+        x: (A2 * (B.y - C.y) + B2 * (C.y - A.y) + C2 * (A.y - B.y)) / D,
+        y: (A2 * (C.x - B.x) + B2 * (A.x - C.x) + C2 * (B.x - A.x)) / D
+      };
+      const R = dist(O, A);
+
+      // Midpoints of sides
+      const Ma = midpoint(B, C);
+      const Mb = midpoint(A, C);
+      const Mc = midpoint(A, B);
+
+      // 3. Centroid G
+      const G = {
+        x: (A.x + B.x + C.x) / 3,
+        y: (A.y + B.y + C.y) / 3
+      };
+
+      // 4. Orthocentre H (H = A + B + C - 2O)
+      const H = {
+        x: A.x + B.x + C.x - 2 * O.x,
+        y: A.y + B.y + C.y - 2 * O.y
+      };
+      const Ha = projectPointOntoLine(A, B, C);
+      const Hb = projectPointOntoLine(B, A, C);
+      const Hc = projectPointOntoLine(C, A, B);
+
+      return {
+        A, B, C, a, b, c, area,
+        angA, angB, angC,
+        triType, rightVertex, isEquilateral, isIsosceles,
+        I, r, touchBC, touchAC, touchAB,
+        O, R, Ma, Mb, Mc,
+        G,
+        H, Ha, Hb, Hc
+      };
+    }
+
+    /**
+     * Drawing Primitives
+     */
+    function drawGrid() {
+      const step = 25;
+      ctx.save();
+      ctx.strokeStyle = state.snapToGrid ? '#e2e8f0' : '#f1f5f9';
+      ctx.lineWidth = 1;
+      for (let x = step; x < canvasW; x += step) {
+        ctx.beginPath();
+        ctx.moveTo(x, 0);
+        ctx.lineTo(x, canvasH);
+        ctx.stroke();
+      }
+      for (let y = step; y < canvasH; y += step) {
+        ctx.beginPath();
+        ctx.moveTo(0, y);
+        ctx.lineTo(canvasW, y);
+        ctx.stroke();
+      }
+      ctx.restore();
+    }
+
+    function drawRightAngleSymbol(vertex, p1, p2, size = 10, color = '#64748b') {
+      const v1x = p1.x - vertex.x;
+      const v1y = p1.y - vertex.y;
+      const len1 = Math.hypot(v1x, v1y);
+      const v2x = p2.x - vertex.x;
+      const v2y = p2.y - vertex.y;
+      const len2 = Math.hypot(v2x, v2y);
+      if (len1 < 1e-4 || len2 < 1e-4) return;
+
+      const u1x = (v1x / len1) * size;
+      const u1y = (v1y / len1) * size;
+      const u2x = (v2x / len2) * size;
+      const u2y = (v2y / len2) * size;
+
+      ctx.save();
+      ctx.strokeStyle = color;
+      ctx.lineWidth = 1.5;
+      ctx.beginPath();
+      ctx.moveTo(vertex.x + u1x, vertex.y + u1y);
+      ctx.lineTo(vertex.x + u1x + u2x, vertex.y + u1y + u2y);
+      ctx.lineTo(vertex.x + u2x, vertex.y + u2y);
+      ctx.stroke();
+      ctx.restore();
+    }
+
+    function drawSegmentTick(p1, p2, count = 1, color = '#64748b') {
+      const mid = midpoint(p1, p2);
+      const dx = p2.x - p1.x;
+      const dy = p2.y - p1.y;
+      const len = Math.hypot(dx, dy);
+      if (len < 16) return;
+      const ux = dx / len;
+      const uy = dy / len;
+      const nx = -uy;
+      const ny = ux;
+      const tickHalf = 5;
+      const spacing = 4;
+
+      ctx.save();
+      ctx.strokeStyle = color;
+      ctx.lineWidth = 1.6;
+      for (let i = 0; i < count; i++) {
+        const offset = (i - (count - 1) / 2) * spacing;
+        const cx = mid.x + ux * offset;
+        const cy = mid.y + uy * offset;
+        ctx.beginPath();
+        ctx.moveTo(cx - nx * tickHalf, cy - ny * tickHalf);
+        ctx.lineTo(cx + nx * tickHalf, cy + ny * tickHalf);
+        ctx.stroke();
+      }
+      ctx.restore();
+    }
+
+    function drawAngleBisectorArcs(V, P1, P2, I, radius, color) {
+      const a1 = Math.atan2(P1.y - V.y, P1.x - V.x);
+      const a2 = Math.atan2(P2.y - V.y, P2.x - V.x);
+      const aI = Math.atan2(I.y - V.y, I.x - V.x);
+
+      function normDiff(from, to) {
+        let d = to - from;
+        while (d <= -Math.PI) d += 2 * Math.PI;
+        while (d > Math.PI) d -= 2 * Math.PI;
+        return d;
+      }
+
+      const d1 = normDiff(a1, aI);
+      const d2 = normDiff(aI, a2);
+
+      ctx.save();
+      ctx.strokeStyle = color;
+      ctx.lineWidth = 1.6;
+      ctx.beginPath();
+      ctx.arc(V.x, V.y, radius, a1, a1 + d1, d1 < 0);
+      ctx.stroke();
+
+      ctx.beginPath();
+      ctx.arc(V.x, V.y, radius + 3.5, aI, aI + d2, d2 < 0);
+      ctx.stroke();
+      ctx.restore();
+    }
+
+    function drawInfiniteLineThrough(p1, p2, color, dash = [5, 5], width = 1.5) {
+      const dx = p2.x - p1.x;
+      const dy = p2.y - p1.y;
+      const len = Math.hypot(dx, dy);
+      if (len < 1e-4) return;
+      const ux = dx / len;
+      const uy = dy / len;
+      const span = Math.max(canvasW, canvasH) * 1.6;
+
+      ctx.save();
+      ctx.strokeStyle = color;
+      ctx.lineWidth = width;
+      ctx.setLineDash(dash);
+      ctx.beginPath();
+      ctx.moveTo(p1.x - ux * span, p1.y - uy * span);
+      ctx.lineTo(p1.x + ux * span, p1.y + uy * span);
+      ctx.stroke();
+      ctx.restore();
+    }
+
+    function drawPointMarker(pt, label, fillColor, textColor = '#0f172a', offsetX = 10, offsetY = -10, radius = 6.5) {
+      ctx.save();
+      // Halo
+      ctx.fillStyle = fillColor + '33';
+      ctx.beginPath();
+      ctx.arc(pt.x, pt.y, radius + 5, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Core dot
+      ctx.fillStyle = fillColor;
+      ctx.strokeStyle = '#ffffff';
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.arc(pt.x, pt.y, radius, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.stroke();
+
+      // Label pill
+      if (label) {
+        ctx.font = 'bold 13px Inter, "Noto Sans TC", sans-serif';
+        const metrics = ctx.measureText(label);
+        const padX = 6;
+        const boxW = metrics.width + padX * 2;
+        const boxH = 20;
+        let lx = pt.x + offsetX;
+        let ly = pt.y + offsetY - boxH / 2;
+
+        // Keep label inside canvas bounds
+        lx = Math.max(6, Math.min(canvasW - boxW - 6, lx));
+        ly = Math.max(6, Math.min(canvasH - boxH - 6, ly));
+
+        ctx.fillStyle = 'rgba(255, 255, 255, 0.92)';
+        ctx.strokeStyle = fillColor;
+        ctx.lineWidth = 1.3;
+        ctx.beginPath();
+        ctx.roundRect(lx, ly, boxW, boxH, 6);
+        ctx.fill();
+        ctx.stroke();
+
+        ctx.fillStyle = textColor;
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(label, lx + boxW / 2, ly + boxH / 2 + 0.5);
+      }
+      ctx.restore();
+    }
+
+    function drawVertexHandle(pt, letter, isDragging) {
+      const r = isDragging ? 11 : 9;
+      ctx.save();
+      ctx.fillStyle = isDragging ? 'rgba(79, 70, 229, 0.25)' : 'rgba(79, 70, 229, 0.14)';
+      ctx.beginPath();
+      ctx.arc(pt.x, pt.y, r + 6, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.fillStyle = isDragging ? '#4338ca' : '#1e293b';
+      ctx.strokeStyle = '#ffffff';
+      ctx.lineWidth = 2.5;
+      ctx.beginPath();
+      ctx.arc(pt.x, pt.y, r, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.stroke();
+
+      ctx.fillStyle = '#ffffff';
+      ctx.font = 'bold 11px Inter, sans-serif';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText(letter, pt.x, pt.y + 0.5);
+      ctx.restore();
+    }
+
+    /**
+     * Main Render Pipeline
+     */
+    function render() {
+      ctx.clearRect(0, 0, canvasW, canvasH);
+      drawGrid();
+
+      const g = computeTriangleGeometry();
+      const { A, B, C } = g;
+
+      // Base Triangle Fill
+      ctx.save();
+      ctx.fillStyle = 'rgba(99, 102, 241, 0.045)';
+      ctx.beginPath();
+      ctx.moveTo(A.x, A.y);
+      ctx.lineTo(B.x, B.y);
+      ctx.lineTo(C.x, C.y);
+      ctx.closePath();
+      ctx.fill();
+      ctx.restore();
+
+      // Page-Specific Geometric Constructions
+      if (state.page === 1) {
+        renderPage1Incentre(g);
+      } else if (state.page === 2) {
+        renderPage2Circumcentre(g);
+      } else if (state.page === 3) {
+        renderPage3Centroid(g);
+      } else if (state.page === 4) {
+        renderPage4Orthocentre(g);
+      } else if (state.page === 5) {
+        renderPage5AllCentres(g);
+      }
+
+      // Draw Triangle Sides on top of background circles
+      ctx.save();
+      ctx.strokeStyle = '#1e293b';
+      ctx.lineWidth = 2.6;
+      ctx.lineJoin = 'round';
+      ctx.beginPath();
+      ctx.moveTo(A.x, A.y);
+      ctx.lineTo(B.x, B.y);
+      ctx.lineTo(C.x, C.y);
+      ctx.closePath();
+      ctx.stroke();
+      ctx.restore();
+
+      // Right angle symbol at right-angled vertex if applicable
+      if (g.rightVertex === 'A') drawRightAngleSymbol(A, B, C, 12, '#0f172a');
+      if (g.rightVertex === 'B') drawRightAngleSymbol(B, A, C, 12, '#0f172a');
+      if (g.rightVertex === 'C') drawRightAngleSymbol(C, A, B, 12, '#0f172a');
+
+      // Draw Draggable Vertices A, B, C
+      drawVertexHandle(A, 'A', state.draggingVertex === 'A');
+      drawVertexHandle(B, 'B', state.draggingVertex === 'B');
+      drawVertexHandle(C, 'C', state.draggingVertex === 'C');
+
+      // Update Live UI Badges & Measurements
+      updateLiveMetricsUI(g);
+    }
+
+    // P.1: Incentre (I) & Inscribed Circle
+    function renderPage1Incentre(g) {
+      const { A, B, C, I, r, touchBC, touchAC, touchAB } = g;
+
+      // Inscribed circle
+      ctx.save();
+      ctx.fillStyle = 'rgba(16, 185, 129, 0.08)';
+      ctx.strokeStyle = '#10b981';
+      ctx.lineWidth = 2.2;
+      ctx.beginPath();
+      ctx.arc(I.x, I.y, r, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.stroke();
+      ctx.restore();
+
+      // Angle bisectors AI, BI, CI
+      ctx.save();
+      ctx.strokeStyle = '#059669';
+      ctx.lineWidth = 1.6;
+      ctx.setLineDash([6, 4]);
+      [A, B, C].forEach(V => {
+        ctx.beginPath();
+        ctx.moveTo(V.x, V.y);
+        ctx.lineTo(I.x, I.y);
+        ctx.stroke();
+      });
+      ctx.restore();
+
+      // Equal angle bisector arcs at A, B, C
+      drawAngleBisectorArcs(A, B, C, I, 22, '#059669');
+      drawAngleBisectorArcs(B, C, A, I, 22, '#059669');
+      drawAngleBisectorArcs(C, A, B, I, 22, '#059669');
+
+      // Perpendicular radii from I to sides (r)
+      ctx.save();
+      ctx.strokeStyle = '#047857';
+      ctx.lineWidth = 1.5;
+      [touchBC, touchAC, touchAB].forEach(T => {
+        ctx.beginPath();
+        ctx.moveTo(I.x, I.y);
+        ctx.lineTo(T.x, T.y);
+        ctx.stroke();
+      });
+      ctx.restore();
+
+      drawRightAngleSymbol(touchBC, I, B, 9, '#047857');
+      drawRightAngleSymbol(touchAC, I, A, 9, '#047857');
+      drawRightAngleSymbol(touchAB, I, A, 9, '#047857');
+
+      drawPointMarker(I, state.bilingual ? 'I (Incentre 內心)' : 'I (Incentre)', '#10b981', '#064e3b', 12, -12);
+    }
+
+    // P.2: Circumcentre (O) & Circumscribed Circle
+    function renderPage2Circumcentre(g) {
+      const { A, B, C, O, R, Ma, Mb, Mc } = g;
+
+      // Circumscribed circle
+      ctx.save();
+      ctx.fillStyle = 'rgba(59, 130, 246, 0.05)';
+      ctx.strokeStyle = '#3b82f6';
+      ctx.lineWidth = 2.2;
+      ctx.beginPath();
+      ctx.arc(O.x, O.y, R, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.stroke();
+      ctx.restore();
+
+      // Perpendicular bisectors from midpoints through O
+      [
+        { M: Ma, P1: B, P2: C, ticks: 1 },
+        { M: Mb, P1: A, P2: C, ticks: 2 },
+        { M: Mc, P1: A, P2: B, ticks: 3 }
+      ].forEach(({ M, P1, P2, ticks }) => {
+        // Compute perpendicular direction to P1P2
+        const dx = P2.x - P1.x;
+        const dy = P2.y - P1.y;
+        const perp = { x: M.x - dy, y: M.y + dx };
+        drawInfiniteLineThrough(M, perp, 'rgba(37, 99, 235, 0.45)', [5, 5], 1.5);
+        drawRightAngleSymbol(M, O, P1, 9, '#2563eb');
+        drawSegmentTick(P1, M, ticks, '#2563eb');
+        drawSegmentTick(M, P2, ticks, '#2563eb');
+      });
+
+      // Dashed equal radii OA = OB = OC = R
+      ctx.save();
+      ctx.strokeStyle = '#1d4ed8';
+      ctx.lineWidth = 1.6;
+      ctx.setLineDash([4, 4]);
+      [A, B, C].forEach(V => {
+        ctx.beginPath();
+        ctx.moveTo(O.x, O.y);
+        ctx.lineTo(V.x, V.y);
+        ctx.stroke();
+      });
+      ctx.restore();
+
+      drawPointMarker(O, state.bilingual ? 'O (Circumcentre 外心)' : 'O (Circumcentre)', '#2563eb', '#1e3a8a', 12, -12);
+    }
+
+    // P.3: Centroid (G) & Medians (2:1)
+    function renderPage3Centroid(g) {
+      const { A, B, C, G, Ma, Mb, Mc } = g;
+
+      // Highlight one of the 6 equal-area sub-triangles gently
+      ctx.save();
+      ctx.fillStyle = 'rgba(245, 158, 11, 0.14)';
+      ctx.beginPath();
+      ctx.moveTo(A.x, A.y);
+      ctx.lineTo(G.x, G.y);
+      ctx.lineTo(Mc.x, Mc.y);
+      ctx.closePath();
+      ctx.fill();
+      ctx.restore();
+
+      // Draw medians: solid thick from Vertex to G (2 parts), dashed from G to Midpoint (1 part)
+      const pairs = [
+        { V: A, M: Ma, P1: B, P2: C, ticks: 1 },
+        { V: B, M: Mb, P1: A, P2: C, ticks: 2 },
+        { V: C, M: Mc, P1: A, P2: B, ticks: 3 }
+      ];
+
+      pairs.forEach(({ V, M, P1, P2, ticks }) => {
+        // 2-part segment (Vertex to G)
+        ctx.save();
+        ctx.strokeStyle = '#d97706';
+        ctx.lineWidth = 2.4;
+        ctx.beginPath();
+        ctx.moveTo(V.x, V.y);
+        ctx.lineTo(G.x, G.y);
+        ctx.stroke();
+        ctx.restore();
+
+        // 1-part segment (G to Midpoint)
+        ctx.save();
+        ctx.strokeStyle = '#f59e0b';
+        ctx.lineWidth = 1.8;
+        ctx.setLineDash([5, 4]);
+        ctx.beginPath();
+        ctx.moveTo(G.x, G.y);
+        ctx.lineTo(M.x, M.y);
+        ctx.stroke();
+        ctx.restore();
+
+        // Equal halves on triangle sides
+        drawSegmentTick(P1, M, ticks, '#b45309');
+        drawSegmentTick(M, P2, ticks, '#b45309');
+
+        // Midpoint dot
+        ctx.save();
+        ctx.fillStyle = '#f59e0b';
+        ctx.beginPath();
+        ctx.arc(M.x, M.y, 4, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+      });
+
+      // Label 2:1 along median AMa
+      const p2 = midpoint(A, G);
+      const p1 = midpoint(G, Ma);
+      ctx.save();
+      ctx.font = 'bold 11px Inter, sans-serif';
+      ctx.fillStyle = '#92400e';
+      ctx.fillText('2', p2.x + 7, p2.y);
+      ctx.fillText('1', p1.x + 7, p1.y);
+      ctx.restore();
+
+      drawPointMarker(G, state.bilingual ? 'G (Centroid 形心)' : 'G (Centroid)', '#f59e0b', '#78350f', 12, -12);
+    }
+
+    // P.4: Orthocentre (H) & Altitudes
+    function renderPage4Orthocentre(g) {
+      const { A, B, C, H, Ha, Hb, Hc } = g;
+
+      const altitudes = [
+        { V: A, F: Ha, S1: B, S2: C },
+        { V: B, F: Hb, S1: A, S2: C },
+        { V: C, F: Hc, S1: A, S2: B }
+      ];
+
+      altitudes.forEach(({ V, F, S1, S2 }) => {
+        // Dashed extension of opposite side if foot F falls outside segment S1-S2
+        const d12 = dist(S1, S2);
+        const d1F = dist(S1, F);
+        const d2F = dist(S2, F);
+        if (d1F + d2F > d12 + 1) {
+          const closerSidePt = d1F < d2F ? S1 : S2;
+          ctx.save();
+          ctx.strokeStyle = '#94a3b8';
+          ctx.lineWidth = 1.4;
+          ctx.setLineDash([4, 4]);
+          ctx.beginPath();
+          ctx.moveTo(closerSidePt.x, closerSidePt.y);
+          ctx.lineTo(F.x, F.y);
+          ctx.stroke();
+          ctx.restore();
+        }
+
+        // Solid altitude from vertex V to foot F
+        ctx.save();
+        ctx.strokeStyle = '#e11d48';
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.moveTo(V.x, V.y);
+        ctx.lineTo(F.x, F.y);
+        ctx.stroke();
+        ctx.restore();
+
+        // Dashed extension from altitude line to H (when H is outside triangle)
+        ctx.save();
+        ctx.strokeStyle = 'rgba(225, 29, 72, 0.5)';
+        ctx.lineWidth = 1.6;
+        ctx.setLineDash([5, 5]);
+        ctx.beginPath();
+        ctx.moveTo(F.x, F.y);
+        ctx.lineTo(H.x, H.y);
+        ctx.stroke();
+        ctx.restore();
+
+        // Right angle symbol at foot F
+        const refSide = dist(F, S1) > 8 ? S1 : S2;
+        drawRightAngleSymbol(F, V, refSide, 9, '#e11d48');
+      });
+
+      drawPointMarker(H, state.bilingual ? 'H (Orthocentre 垂心)' : 'H (Orthocentre)', '#e11d48', '#881337', 12, -12);
+    }
+
+    // P.5: All 4 Centres & Euler Line
+    function renderPage5AllCentres(g) {
+      const { I, r, O, R, G, H } = g;
+      const L = state.p5Layers;
+
+      // Optional Circumcircle
+      if (L.showCircumcircle) {
+        ctx.save();
+        ctx.strokeStyle = 'rgba(59, 130, 246, 0.45)';
+        ctx.lineWidth = 1.6;
+        ctx.setLineDash([6, 4]);
+        ctx.beginPath();
+        ctx.arc(O.x, O.y, R, 0, Math.PI * 2);
+        ctx.stroke();
+        ctx.restore();
+      }
+
+      // Optional Incircle
+      if (L.showIncircle) {
+        ctx.save();
+        ctx.strokeStyle = 'rgba(16, 185, 129, 0.55)';
+        ctx.lineWidth = 1.6;
+        ctx.setLineDash([4, 4]);
+        ctx.beginPath();
+        ctx.arc(I.x, I.y, r, 0, Math.PI * 2);
+        ctx.stroke();
+        ctx.restore();
+      }
+
+      // Euler Line passing through H, G, O (when they don't coincide)
+      if (L.showEuler && dist(H, O) > 3) {
+        drawInfiniteLineThrough(H, O, 'rgba(147, 51, 234, 0.35)', [4, 4], 1.5);
+        ctx.save();
+        ctx.strokeStyle = '#9333ea';
+        ctx.lineWidth = 2.6;
+        ctx.beginPath();
+        ctx.moveTo(H.x, H.y);
+        ctx.lineTo(O.x, O.y);
+        ctx.stroke();
+        ctx.restore();
+      }
+
+      // Draw toggled centres with distinct offsets so labels don't overlap easily
+      if (L.showI) drawPointMarker(I, 'I', '#10b981', '#064e3b', -28, -14, 6);
+      if (L.showO) drawPointMarker(O, 'O', '#2563eb', '#1e3a8a', 12, 12, 6);
+      if (L.showG) drawPointMarker(G, 'G', '#f59e0b', '#78350f', 12, -14, 6);
+      if (L.showH) drawPointMarker(H, 'H', '#e11d48', '#881337', -28, 12, 6);
+    }
+
+    /**
+     * Update Badges, Measurements & Info Panel
+     */
+    function updateLiveMetricsUI(g) {
+      // Side & Angle readouts (scale pixels by 1/28 for clean textbook-like units)
+      const scale = 28;
+      setText('valAngleA', `${g.angA.toFixed(1)}°`);
+      setText('valAngleB', `${g.angB.toFixed(1)}°`);
+      setText('valAngleC', `${g.angC.toFixed(1)}°`);
+      setText('valSideA', (g.a / scale).toFixed(1));
+      setText('valSideB', (g.b / scale).toFixed(1));
+      setText('valSideC', (g.c / scale).toFixed(1));
+
+      // Triangle Type Badge
+      const typeBadge = document.getElementById('triTypeBadge');
+      if (typeBadge) {
+        if (g.triType === 'acute') {
+          typeBadge.className = 'px-2.5 py-1 rounded-lg font-bold bg-emerald-100 text-emerald-800';
+          typeBadge.textContent = t({ en: 'Acute-angled △', zh: '銳角三角形' });
+        } else if (g.triType === 'right') {
+          typeBadge.className = 'px-2.5 py-1 rounded-lg font-bold bg-amber-100 text-amber-800';
+          typeBadge.textContent = t({ en: 'Right-angled △', zh: '直角三角形' });
+        } else {
+          typeBadge.className = 'px-2.5 py-1 rounded-lg font-bold bg-rose-100 text-rose-800';
+          typeBadge.textContent = t({ en: 'Obtuse-angled △', zh: '鈍角三角形' });
+        }
+      }
+
+      // Centre Location Badge
+      const locBadge = document.getElementById('centreLocBadge');
+      if (locBadge) {
+        let locObj = { en: 'Inside △', zh: '位於三角形內部' };
+        if (state.page === 1 || state.page === 3) {
+          locObj = { en: 'Always Inside △', zh: '永遠位於三角形內部' };
+        } else if (state.page === 2) {
+          if (g.triType === 'acute') locObj = { en: 'O: Inside △', zh: '外心：三角形內部' };
+          else if (g.triType === 'right') locObj = { en: 'O: Midpoint of Hypotenuse', zh: '外心：斜邊的中點' };
+          else locObj = { en: 'O: Outside △', zh: '外心：三角形外部' };
+        } else if (state.page === 4) {
+          if (g.triType === 'acute') locObj = { en: 'H: Inside △', zh: '垂心：三角形內部' };
+          else if (g.triType === 'right') locObj = { en: `H: At Vertex ${g.rightVertex}`, zh: `垂心：直角頂點 ${g.rightVertex} 上` };
+          else locObj = { en: 'H: Outside △', zh: '垂心：三角形外部' };
+        } else if (state.page === 5) {
+          if (g.isEquilateral) locObj = { en: 'Equilateral: I = O = G = H', zh: '等邊：四心重合於一點' };
+          else if (g.isIsosceles) locObj = { en: 'Isosceles: Collinear on Symmetry Axis', zh: '等腰：四心共線於對稱軸' };
+          else locObj = { en: 'Euler Line: H – G – O (2 : 1)', zh: '歐拉線：H、G、O 共線 (2 : 1)' };
+        }
+        locBadge.textContent = t(locObj);
+      }
+
+      // Dynamic Live Readouts inside P.5 Panel
+      if (state.page === 5) {
+        const hgDist = dist(g.H, g.G) / scale;
+        const goDist = dist(g.G, g.O) / scale;
+        setText('p5DistHG', hgDist.toFixed(2));
+        setText('p5DistGO', goDist.toFixed(2));
+        setText('p5RatioHGGO', goDist < 0.05 ? 'Coincide 重合 (0 : 0)' : '2.00 : 1');
+      }
+    }
+
+    /**
+     * Render Right-Hand Side Pedagogical Content (HKDSE S.3 Syllabus)
+     */
+    function renderInfoPanel() {
+      const panel = document.getElementById('infoPanel');
+      if (!panel) return;
+
+      if (state.page === 1) {
+        panel.innerHTML = `
+          <div class="flex items-center gap-2.5 mb-3">
+            <span class="w-8 h-8 rounded-xl bg-emerald-100 text-emerald-700 font-extrabold flex items-center justify-center">I</span>
+            <div>
+              <h2 class="text-base sm:text-lg font-extrabold text-slate-900">${t({ en: 'P.1 Incentre & Inscribed Circle', zh: '內心與內切圓' })}</h2>
+              <p class="text-xs text-emerald-700 font-semibold">${t({ en: 'Intersection of the 3 Angle Bisectors', zh: '三條角平分線的交點' })}</p>
+            </div>
+          </div>
+
+          <div class="space-y-3 text-xs sm:text-sm text-slate-700 leading-relaxed">
+            <div class="p-3 rounded-xl bg-emerald-50/70 border border-emerald-200">
+              <div class="font-bold text-emerald-900 mb-1">1. ${t({ en: 'Definition', zh: '定義' })}</div>
+              <p>${t({
+                en: 'The incentre I is the point of intersection of the three interior angle bisectors of △ABC.',
+                zh: '內心 I 是 △ABC 三條內角平分線的交點。'
+              })}</p>
+            </div>
+
+            <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
+              <div class="font-bold text-slate-900 mb-1">2. ${t({ en: 'Equidistant from Three Sides', zh: '與三邊等距' })}</div>
+              <p>${t({
+                en: 'I is equidistant from all three sides AB, BC, and CA. This common perpendicular distance is the inradius r.',
+                zh: '內心 I 到三邊 AB、BC 及 CA 的垂直距離相等，此距離即為內切圓半徑 r。'
+              })}</p>
+            </div>
+
+            <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
+              <div class="font-bold text-slate-900 mb-1">3. ${t({ en: 'Location in Any Triangle', zh: '在各類三角形的位置' })}</div>
+              <p>${t({
+                en: 'Whether △ABC is acute-angled, right-angled, or obtuse-angled, the incentre I ALWAYS lies inside the triangle.',
+                zh: '無論 △ABC 是銳角、直角還是鈍角三角形，內心 I 永遠位於三角形的內部。'
+              })}</p>
+            </div>
+
+            <div class="p-3 rounded-xl bg-indigo-50/70 border border-indigo-200">
+              <div class="font-bold text-indigo-900 mb-1">★ ${t({ en: 'HKDSE Exam Tip', zh: 'HKDSE 考試重點' })}</div>
+              <p class="text-xs text-indigo-950">${t({
+                en: 'Area of △ABC = ½ r (a + b + c) = r s, where s is the semi-perimeter. Also ∠BIC = 90° + ½∠A.',
+                zh: '△ABC 面積 = ½ r (a + b + c) = r s（s 為半周界）。此外，∠BIC = 90° + ½∠A。'
+              })}</p>
+            </div>
+          </div>
+        `;
+      } else if (state.page === 2) {
+        panel.innerHTML = `
+          <div class="flex items-center gap-2.5 mb-3">
+            <span class="w-8 h-8 rounded-xl bg-blue-100 text-blue-700 font-extrabold flex items-center justify-center">O</span>
+            <div>
+              <h2 class="text-base sm:text-lg font-extrabold text-slate-900">${t({ en: 'P.2 Circumcentre & Circumscribed Circle', zh: '外心與外接圓' })}</h2>
+              <p class="text-xs text-blue-700 font-semibold">${t({ en: 'Intersection of the 3 Perpendicular Bisectors', zh: '三條垂直平分線的交點' })}</p>
+            </div>
+          </div>
+
+          <div class="space-y-3 text-xs sm:text-sm text-slate-700 leading-relaxed">
+            <div class="p-3 rounded-xl bg-blue-50/70 border border-blue-200">
+              <div class="font-bold text-blue-900 mb-1">1. ${t({ en: 'Definition', zh: '定義' })}</div>
+              <p>${t({
+                en: 'The circumcentre O is the point of intersection of the three perpendicular bisectors of the sides of △ABC.',
+                zh: '外心 O 是 △ABC 三條邊的垂直平分線的交點。'
+              })}</p>
+            </div>
+
+            <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
+              <div class="font-bold text-slate-900 mb-1">2. ${t({ en: 'Equidistant from Three Vertices', zh: '與三頂點等距' })}</div>
+              <p>${t({
+                en: 'OA = OB = OC = R (circumradius). The circumscribed circle passes through all three vertices A, B, and C.',
+                zh: 'OA = OB = OC = R（外接圓半徑）。外接圓同時通過三個頂點 A、B 和 C。'
+              })}</p>
+            </div>
+
+            <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
+              <div class="font-bold text-slate-900 mb-1">3. ${t({ en: 'Location Depends on Triangle Type', zh: '位置取決於三角形類型' })}</div>
+              <ul class="list-disc pl-4 space-y-1 text-xs">
+                <li><strong>${t({ en: 'Acute-angled △:', zh: '銳角三角形：' })}</strong> ${t({ en: 'Inside the triangle', zh: '位於三角形內部' })}</li>
+                <li><strong>${t({ en: 'Right-angled △:', zh: '直角三角形：' })}</strong> ${t({ en: 'Midpoint of the hypotenuse (Thales’ Theorem)', zh: '位於斜邊的中點（半圓上的圓周角逆定理）' })}</li>
+                <li><strong>${t({ en: 'Obtuse-angled △:', zh: '鈍角三角形：' })}</strong> ${t({ en: 'Outside the triangle', zh: '位於三角形外部' })}</li>
+              </ul>
+            </div>
+
+            <div class="p-3 rounded-xl bg-indigo-50/70 border border-indigo-200">
+              <div class="font-bold text-indigo-900 mb-1">★ ${t({ en: 'HKDSE Exam Tip', zh: 'HKDSE 考試重點' })}</div>
+              <p class="text-xs text-indigo-950">${t({
+                en: 'In a right-angled triangle, the hypotenuse is the diameter of the circumcircle, so R = ½ × hypotenuse.',
+                zh: '在直角三角形中，斜邊即為外接圓的直徑，因此外接圓半徑 R = ½ × 斜邊長度。'
+              })}</p>
+            </div>
+          </div>
+        `;
+      } else if (state.page === 3) {
+        panel.innerHTML = `
+          <div class="flex items-center gap-2.5 mb-3">
+            <span class="w-8 h-8 rounded-xl bg-amber-100 text-amber-700 font-extrabold flex items-center justify-center">G</span>
+            <div>
+              <h2 class="text-base sm:text-lg font-extrabold text-slate-900">${t({ en: 'P.3 Centroid & Medians', zh: '形心（重心）與中線' })}</h2>
+              <p class="text-xs text-amber-700 font-semibold">${t({ en: 'Intersection of the 3 Medians', zh: '三條中線的交點' })}</p>
+            </div>
+          </div>
+
+          <div class="space-y-3 text-xs sm:text-sm text-slate-700 leading-relaxed">
+            <div class="p-3 rounded-xl bg-amber-50/70 border border-amber-200">
+              <div class="font-bold text-amber-900 mb-1">1. ${t({ en: 'Definition', zh: '定義' })}</div>
+              <p>${t({
+                en: 'A median joins a vertex to the midpoint of the opposite side. The three medians intersect at the centroid G.',
+                zh: '中線連接三角形的一個頂點與對邊的中點。三條中線相交於形心 G。'
+              })}</p>
+            </div>
+
+            <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
+              <div class="font-bold text-slate-900 mb-1">2. ${t({ en: 'The 2 : 1 Ratio Property', zh: '2 : 1 比例性質' })}</div>
+              <p>${t({
+                en: 'The centroid G divides each median in the ratio 2 : 1 from the vertex to the midpoint: AG : GMₐ = BG : GM_b = CG : GM_c = 2 : 1.',
+                zh: '形心 G 把每條中線由頂點至對邊中點分成 2 : 1 的比例，即 AG : GMₐ = BG : GM_b = CG : GM_c = 2 : 1。'
+              })}</p>
+            </div>
+
+            <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
+              <div class="font-bold text-slate-900 mb-1">3. ${t({ en: 'Equal Area & Location', zh: '等面積分割與位置' })}</div>
+              <p>${t({
+                en: 'The three medians divide △ABC into 6 smaller triangles of equal area (each = ⅙ Area of △ABC). G ALWAYS lies inside the triangle.',
+                zh: '三條中線把 △ABC 分割成 6 個面積相等的小三角形（各佔總面積的 ⅙）。形心 G 永遠位於三角形內部。'
+              })}</p>
+            </div>
+
+            <div class="p-3 rounded-xl bg-indigo-50/70 border border-indigo-200">
+              <div class="font-bold text-indigo-900 mb-1">★ ${t({ en: 'HKDSE Coordinate Geometry Formula', zh: 'HKDSE 坐標幾何公式' })}</div>
+              <p class="text-xs text-indigo-950">${t({
+                en: 'If A(x₁, y₁), B(x₂, y₂), C(x₃, y₃), then G = ( (x₁+x₂+x₃)/3 , (y₁+y₂+y₃)/3 ).',
+                zh: '若頂點坐標為 A(x₁, y₁)、B(x₂, y₂)、C(x₃, y₃)，則形心 G = ( (x₁+x₂+x₃)/3 , (y₁+y₂+y₃)/3 )。'
+              })}</p>
+            </div>
+          </div>
+        `;
+      } else if (state.page === 4) {
+        panel.innerHTML = `
+          <div class="flex items-center gap-2.5 mb-3">
+            <span class="w-8 h-8 rounded-xl bg-rose-100 text-rose-700 font-extrabold flex items-center justify-center">H</span>
+            <div>
+              <h2 class="text-base sm:text-lg font-extrabold text-slate-900">${t({ en: 'P.4 Orthocentre & Altitudes', zh: '垂心與高線' })}</h2>
+              <p class="text-xs text-rose-700 font-semibold">${t({ en: 'Intersection of the 3 Altitudes', zh: '三條高線的交點' })}</p>
+            </div>
+          </div>
+
+          <div class="space-y-3 text-xs sm:text-sm text-slate-700 leading-relaxed">
+            <div class="p-3 rounded-xl bg-rose-50/70 border border-rose-200">
+              <div class="font-bold text-rose-900 mb-1">1. ${t({ en: 'Definition', zh: '定義' })}</div>
+              <p>${t({
+                en: 'An altitude is the perpendicular line segment drawn from a vertex to the opposite side (or its extension). The three altitudes intersect at the orthocentre H.',
+                zh: '高線是由三角形頂點向對邊（或其延長線）所作的垂線。三條高線（或其延長線）相交於垂心 H。'
+              })}</p>
+            </div>
+
+            <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
+              <div class="font-bold text-slate-900 mb-1">2. ${t({ en: 'Location Depends on Triangle Type', zh: '位置取決於三角形類型' })}</div>
+              <ul class="list-disc pl-4 space-y-1 text-xs">
+                <li><strong>${t({ en: 'Acute-angled △:', zh: '銳角三角形：' })}</strong> ${t({ en: 'Inside the triangle', zh: '位於三角形內部' })}</li>
+                <li><strong>${t({ en: 'Right-angled △:', zh: '直角三角形：' })}</strong> ${t({ en: 'Coincides with the right-angled vertex!', zh: '位於直角的頂點上！' })}</li>
+                <li><strong>${t({ en: 'Obtuse-angled △:', zh: '鈍角三角形：' })}</strong> ${t({ en: 'Outside the triangle (behind the obtuse angle)', zh: '位於三角形外部（鈍角頂點外側）' })}</li>
+              </ul>
+            </div>
+
+            <div class="p-3 rounded-xl bg-indigo-50/70 border border-indigo-200">
+              <div class="font-bold text-indigo-900 mb-1">★ ${t({ en: 'HKDSE Exam Tip', zh: 'HKDSE 考試重點' })}</div>
+              <p class="text-xs text-indigo-950">${t({
+                en: 'In coordinate geometry, find the orthocentre H by solving the equations of two altitudes using m₁ × m₂ = −1.',
+                zh: '在坐標幾何題目中，可利用垂直線斜率乘積 m₁ × m₂ = −1 求出兩條高線的方程，再聯立求解垂心 H 的坐標。'
+              })}</p>
+            </div>
+          </div>
+        `;
+      } else if (state.page === 5) {
+        const L = state.p5Layers;
+        panel.innerHTML = `
+          <div class="flex items-center gap-2.5 mb-3">
+            <span class="w-8 h-8 rounded-xl bg-purple-100 text-purple-700 font-extrabold flex items-center justify-center">4</span>
+            <div>
+              <h2 class="text-base sm:text-lg font-extrabold text-slate-900">${t({ en: 'P.5 All 4 Centres & Relationships', zh: '四心關係總覽' })}</h2>
+              <p class="text-xs text-purple-700 font-semibold">${t({ en: 'Compare I, O, G, H & Explore the Euler Line', zh: '同時觀察 I、O、G、H 及探索歐拉線' })}</p>
+            </div>
+          </div>
+
+          <!-- Interactive Layer Toggles -->
+          <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 mb-3">
+            <div class="text-xs font-bold text-slate-700 mb-2">${t({ en: 'Toggle Display Layers:', zh: '顯示圖層開關：' })}</div>
+            <div class="grid grid-cols-2 gap-2 text-xs">
+              <label class="flex items-center gap-2 cursor-pointer font-semibold text-emerald-800">
+                <input type="checkbox" ${L.showI ? 'checked' : ''} onchange="toggleP5Layer('showI')" class="rounded text-emerald-600" />
+                <span>I — ${t({ en: 'Incentre', zh: '內心' })}</span>
+              </label>
+              <label class="flex items-center gap-2 cursor-pointer font-semibold text-blue-800">
+                <input type="checkbox" ${L.showO ? 'checked' : ''} onchange="toggleP5Layer('showO')" class="rounded text-blue-600" />
+                <span>O — ${t({ en: 'Circumcentre', zh: '外心' })}</span>
+              </label>
+              <label class="flex items-center gap-2 cursor-pointer font-semibold text-amber-800">
+                <input type="checkbox" ${L.showG ? 'checked' : ''} onchange="toggleP5Layer('showG')" class="rounded text-amber-600" />
+                <span>G — ${t({ en: 'Centroid', zh: '形心' })}</span>
+              </label>
+              <label class="flex items-center gap-2 cursor-pointer font-semibold text-rose-800">
+                <input type="checkbox" ${L.showH ? 'checked' : ''} onchange="toggleP5Layer('showH')" class="rounded text-rose-600" />
+                <span>H — ${t({ en: 'Orthocentre', zh: '垂心' })}</span>
+              </label>
+              <label class="flex items-center gap-2 cursor-pointer text-slate-700">
+                <input type="checkbox" ${L.showIncircle ? 'checked' : ''} onchange="toggleP5Layer('showIncircle')" class="rounded text-emerald-600" />
+                <span>${t({ en: 'Incircle', zh: '內切圓' })}</span>
+              </label>
+              <label class="flex items-center gap-2 cursor-pointer text-slate-700">
+                <input type="checkbox" ${L.showCircumcircle ? 'checked' : ''} onchange="toggleP5Layer('showCircumcircle')" class="rounded text-blue-600" />
+                <span>${t({ en: 'Circumcircle', zh: '外接圓' })}</span>
+              </label>
+              <label class="flex items-center gap-2 cursor-pointer font-semibold text-purple-800 col-span-2">
+                <input type="checkbox" ${L.showEuler ? 'checked' : ''} onchange="toggleP5Layer('showEuler')" class="rounded text-purple-600" />
+                <span>${t({ en: 'Euler Line (H – G – O)', zh: '歐拉線 (H – G – O)' })}</span>
+              </label>
+            </div>
+          </div>
+
+          <!-- Euler Line Live Measurements -->
+          <div class="p-3 rounded-xl bg-purple-50/80 border border-purple-200 mb-3 text-xs">
+            <div class="font-bold text-purple-900 mb-1.5">1. ${t({ en: 'Euler Line (Collinearity of H, G, O)', zh: '歐拉線（H、G、O 三點共線）' })}</div>
+            <p class="text-purple-950 mb-2">${t({
+              en: 'In any non-equilateral triangle, H, G, and O are collinear with G between H and O such that HG : GO = 2 : 1.',
+              zh: '在任何非等邊三角形中，垂心 H、形心 G 及外心 O 必共線，且 G 位於 H 與 O 之間，滿足 HG : GO = 2 : 1。'
+            })}</p>
+            <div class="grid grid-cols-3 gap-1.5 text-center bg-white rounded-lg p-2 border border-purple-200">
+              <div>
+                <span class="text-slate-400 block">HG</span>
+                <span id="p5DistHG" class="font-bold text-purple-800">0.00</span>
+              </div>
+              <div>
+                <span class="text-slate-400 block">GO</span>
+                <span id="p5DistGO" class="font-bold text-purple-800">0.00</span>
+              </div>
+              <div>
+                <span class="text-slate-400 block">HG : GO</span>
+                <span id="p5RatioHGGO" class="font-bold text-purple-900">2.00 : 1</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Special Triangles Summary -->
+          <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 mb-3 text-xs space-y-1.5">
+            <div class="font-bold text-slate-900">2. ${t({ en: 'Special Triangles (HKDSE Frequent Question)', zh: '特殊三角形的四心關係（HKDSE 常考）' })}</div>
+            <p><strong>• ${t({ en: 'Isosceles △:', zh: '等腰三角形：' })}</strong> ${t({
+              en: 'All 4 centres (I, O, G, H) lie on the axis of symmetry (perpendicular bisector of the base).',
+              zh: '四心（I、O、G、H）均共線於底邊的垂直平分線（對稱軸）上。'
+            })}</p>
+            <p><strong>• ${t({ en: 'Equilateral △:', zh: '等邊三角形：' })}</strong> ${t({
+              en: 'All 4 centres (I, O, G, H) coincide at the exact same point!',
+              zh: '四心（I、O、G、H）完全重合於同一點！'
+            })}</p>
+          </div>
+
+          <!-- Compact Comparison Table -->
+          <div class="overflow-x-auto rounded-xl border border-slate-200 text-[11px]">
+            <table class="w-full text-left border-collapse">
+              <thead class="bg-slate-100 text-slate-700 font-bold">
+                <tr>
+                  <th class="p-2 border-b border-slate-200">${t({ en: 'Centre', zh: '中心' })}</th>
+                  <th class="p-2 border-b border-slate-200">${t({ en: 'Intersection of', zh: '交點來源' })}</th>
+                  <th class="p-2 border-b border-slate-200">${t({ en: 'Acute / Right / Obtuse', zh: '銳角 / 直角 / 鈍角' })}</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-200 bg-white">
+                <tr>
+                  <td class="p-2 font-bold text-emerald-700">I ${t({ en: 'Incentre', zh: '內心' })}</td>
+                  <td class="p-2">${t({ en: 'Angle bisectors', zh: '角平分線' })}</td>
+                  <td class="p-2">${t({ en: 'In / In / In', zh: '內 / 內 / 內' })}</td>
+                </tr>
+                <tr>
+                  <td class="p-2 font-bold text-blue-700">O ${t({ en: 'Circumcentre', zh: '外心' })}</td>
+                  <td class="p-2">${t({ en: 'Perp. bisectors', zh: '垂直平分線' })}</td>
+                  <td class="p-2">${t({ en: 'In / Hyp. Mid / Out', zh: '內 / 斜邊中點 / 外' })}</td>
+                </tr>
+                <tr>
+                  <td class="p-2 font-bold text-amber-700">G ${t({ en: 'Centroid', zh: '形心' })}</td>
+                  <td class="p-2">${t({ en: 'Medians (2:1)', zh: '中線 (2:1)' })}</td>
+                  <td class="p-2">${t({ en: 'In / In / In', zh: '內 / 內 / 內' })}</td>
+                </tr>
+                <tr>
+                  <td class="p-2 font-bold text-rose-700">H ${t({ en: 'Orthocentre', zh: '垂心' })}</td>
+                  <td class="p-2">${t({ en: 'Altitudes', zh: '高線' })}</td>
+                  <td class="p-2">${t({ en: 'In / 90° Vertex / Out', zh: '內 / 直角頂點 / 外' })}</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        `;
+      }
+    }
+
+    /**
+     * Navigation, Presets & Toggles
+     */
+    function updateNavigationUI() {
+      setText('appTitle', t(i18n.title));
+      setText('appSubtitle', t(i18n.subtitle));
+      setText('langBtnText', state.bilingual ? 'EN Only 純英文' : 'EN / 中英 Bilingual');
+      setText('gridBtnText', state.snapToGrid ? (state.bilingual ? 'Grid 網格: ON' : 'Grid: ON') : (state.bilingual ? 'Grid 網格: OFF' : 'Grid: OFF'));
+      setText('presetLabel', t(i18n.presets.label));
+      setText('presetAcute', t(i18n.presets.acute));
+      setText('presetRight', t(i18n.presets.right));
+      setText('presetObtuse', t(i18n.presets.obtuse));
+      setText('presetIsosceles', t(i18n.presets.isosceles));
+      setText('presetEquilateral', t(i18n.presets.equilateral));
+      setText('resetBtnText', t(i18n.presets.reset));
+      setText('dragHint', t(i18n.dragHint));
+      setText('prevBtnText', t(i18n.prev));
+      setText('nextBtnText', t(i18n.next));
+
+      for (let p = 1; p <= 6; p++) {
+        setText(`tabText-${p}`, t(i18n.tabs[p]));
+        const btn = document.getElementById(`tab-${p}`);
+        if (btn) {
+          if (p === state.page) {
+            btn.className = 'tab-btn px-3 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap transition flex items-center gap-2 bg-indigo-600 text-white shadow-xs';
+          } else {
+            btn.className = 'tab-btn px-3 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap transition flex items-center gap-2 bg-white text-slate-700 hover:bg-slate-200/70 border border-slate-200';
+          }
+        }
+      }
+
+      const prevBtn = document.getElementById('prevPageBtn');
+      const nextBtn = document.getElementById('nextPageBtn');
+      if (prevBtn) prevBtn.disabled = state.page <= 1;
+      if (nextBtn) nextBtn.disabled = state.page >= 6;
+    }
+
+    function switchPage(pageNum) {
+      if (pageNum < 1 || pageNum > 6) return;
+      state.page = pageNum;
+      updateNavigationUI();
+
+      const simEl = document.getElementById('simWorkspace');
+      const quizEl = document.getElementById('quizWorkspace');
+
+      if (state.page === 6) {
+        if (simEl) simEl.classList.add('hidden');
+        if (quizEl) quizEl.classList.remove('hidden');
+        if (state.quiz.questions.length === 0) {
+          generateRandomQuiz();
+        } else {
+          renderQuizWorkspace();
+        }
+      } else {
+        if (quizEl) quizEl.classList.add('hidden');
+        if (simEl) simEl.classList.remove('hidden');
+        renderInfoPanel();
+        resizeCanvas();
+      }
+    }
+
+    function toggleLanguage() {
+      state.bilingual = !state.bilingual;
+      updateNavigationUI();
+      if (state.page === 6) {
+        renderQuizWorkspace();
+      } else {
+        renderInfoPanel();
+        render();
+      }
+    }
+
+    /**
+     * P.6 MC Quiz Logic: Randomly picks 2 Level 1 + 1 Level 2 + 1 Level 3 questions each round
+     */
+    function pickRandomItems(pool, count) {
+      const copy = [...pool];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy.slice(0, count);
+    }
+
+    function generateRandomQuiz() {
+      const l1Pool = MC_QUESTION_BANK.filter(item => item.level === 1);
+      const l2Pool = MC_QUESTION_BANK.filter(item => item.level === 2);
+      const l3Pool = MC_QUESTION_BANK.filter(item => item.level === 3);
+
+      const selectedL1 = pickRandomItems(l1Pool, 2);
+      const selectedL2 = pickRandomItems(l2Pool, 1);
+      const selectedL3 = pickRandomItems(l3Pool, 1);
+
+      state.quiz.questions = [...selectedL1, ...selectedL2, ...selectedL3];
+      state.quiz.userAnswers = {};
+      state.quiz.submitted = false;
+      state.quiz.warning = false;
+      state.quiz.round += 1;
+
+      renderQuizWorkspace();
+    }
+
+    function selectQuizOption(qIdx, optIdx) {
+      if (state.quiz.submitted) return;
+      state.quiz.userAnswers[qIdx] = optIdx;
+      state.quiz.warning = false;
+      renderQuizWorkspace();
+    }
+
+    function submitQuiz() {
+      if (state.quiz.submitted) return;
+      const answeredCount = Object.keys(state.quiz.userAnswers).length;
+      if (answeredCount < 4) {
+        state.quiz.warning = true;
+        renderQuizWorkspace();
+        return;
+      }
+      state.quiz.warning = false;
+      state.quiz.submitted = true;
+      renderQuizWorkspace();
+    }
+
+    function renderQuizWorkspace() {
+      const container = document.getElementById('quizWorkspace');
+      if (!container) return;
+
+      const { questions, userAnswers, submitted, warning, round } = state.quiz;
+      const letters = ['A', 'B', 'C', 'D'];
+
+      let score = 0;
+      if (submitted) {
+        questions.forEach((item, idx) => {
+          if (userAnswers[idx] === item.ans) score++;
+        });
+      }
+
+      const levelBadgeStyle = (lvl) => {
+        if (lvl === 1) return 'bg-emerald-100 text-emerald-800 border-emerald-200';
+        if (lvl === 2) return 'bg-amber-100 text-amber-800 border-amber-200';
+        return 'bg-rose-100 text-rose-800 border-rose-200';
+      };
+
+      const levelLabel = (lvl) => {
+        if (lvl === 1) return t({ en: 'Level 1 · Foundation', zh: '程度 1 · 基礎題' });
+        if (lvl === 2) return t({ en: 'Level 2 · Intermediate', zh: '程度 2 · 進階題' });
+        return t({ en: 'Level 3 · HKDSE Challenge', zh: '程度 3 · HKDSE 挑戰題' });
+      };
+
+      let html = `
+        <!-- Quiz Top Banner -->
+        <div class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 shadow-xs mb-5 flex flex-wrap items-center justify-between gap-4">
+          <div>
+            <div class="flex items-center gap-2 flex-wrap mb-1">
+              <span class="px-2.5 py-0.5 rounded-md text-[11px] font-extrabold bg-teal-100 text-teal-800">
+                ${t({ en: 'Question Bank: 40 Qs (20 L1 · 10 L2 · 10 L3)', zh: '題庫共 40 題（20 題程度1 · 10 題程度2 · 10 題程度3）' })}
+              </span>
+              <span class="px-2.5 py-0.5 rounded-md text-[11px] font-bold bg-slate-100 text-slate-700">
+                ${t({ en: `Round #${round}`, zh: `第 ${round} 輪` })}
+              </span>
+            </div>
+            <h2 class="text-lg sm:text-xl font-extrabold text-slate-900">
+              ${t({ en: 'P.6 HKDSE Multiple-Choice Quiz', zh: 'HKDSE 四心選擇題測驗' })}
+            </h2>
+            <p class="text-xs sm:text-sm text-slate-600 mt-0.5">
+              ${t({
+                en: '4 random questions per round: Q1 & Q2 (Level 1) → Q3 (Level 2) → Q4 (Level 3).',
+                zh: '每輪隨機抽取 4 題：第 1–2 題（程度 1）→ 第 3 題（程度 2）→ 第 4 題（程度 3）。'
+              })}
+            </p>
+          </div>
+
+          <button onclick="generateRandomQuiz()" class="px-4 py-2.5 rounded-xl bg-teal-600 hover:bg-teal-700 text-white text-xs sm:text-sm font-bold shadow-xs transition flex items-center gap-2">
+            <span>↻</span>
+            <span>${t({ en: 'New Random Quiz', zh: '重新隨機抽題' })}</span>
+          </button>
+        </div>
+      `;
+
+      // Score Result Banner after submission
+      if (submitted) {
+        const badgeColor = score === 4
+          ? 'bg-emerald-50 border-emerald-300 text-emerald-900'
+          : score >= 2
+          ? 'bg-indigo-50 border-indigo-300 text-indigo-900'
+          : 'bg-amber-50 border-amber-300 text-amber-900';
+
+        const remark = score === 4
+          ? t({ en: 'Excellent! Full marks (4/4) — You have mastered the Four Centres!', zh: '太棒了！滿分 (4/4) — 你已完全掌握三角形的四心！' })
+          : score >= 2
+          ? t({ en: `Good effort! You scored ${score}/4. Review the step-by-step solutions below.`, zh: `做得不錯！你的得分是 ${score}/4。請細閱下方的詳細題解。` })
+          : t({ en: `You scored ${score}/4. Study the explanations below and try another round!`, zh: `你的得分是 ${score}/4。請參考下方題解溫習，再挑戰新一輪測驗！` });
+
+        html += `
+          <div class="rounded-2xl border-2 p-4 sm:p-5 mb-5 flex flex-wrap items-center justify-between gap-3 ${badgeColor}">
+            <div>
+              <div class="text-xs font-extrabold uppercase tracking-wider opacity-75">
+                ${t({ en: 'Quiz Result', zh: '測驗成績' })}
+              </div>
+              <div class="text-xl sm:text-2xl font-extrabold mt-0.5">
+                ${score} / 4 (${score * 25}%)
+              </div>
+              <p class="text-xs sm:text-sm font-medium mt-1">${remark}</p>
+            </div>
+            <button onclick="generateRandomQuiz()" class="px-4 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs sm:text-sm font-bold transition">
+              ${t({ en: 'Try Another 4 Questions →', zh: '再測驗 4 題 →' })}
+            </button>
+          </div>
+        `;
+      }
+
+      // Render the 4 Questions
+      html += `<div class="space-y-4">`;
+      questions.forEach((item, qIdx) => {
+        const chosen = userAnswers[qIdx];
+        const isCorrect = submitted && chosen === item.ans;
+
+        html += `
+          <div class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 shadow-2xs">
+            <div class="flex items-center justify-between gap-2 flex-wrap mb-3">
+              <div class="flex items-center gap-2">
+                <span class="px-2.5 py-1 rounded-lg bg-slate-900 text-white text-xs font-extrabold">
+                  Q${qIdx + 1}
+                </span>
+                <span class="px-2.5 py-1 rounded-lg border text-xs font-bold ${levelBadgeStyle(item.level)}">
+                  ${levelLabel(item.level)}
+                </span>
+                <span class="text-[11px] font-mono text-slate-400">#${item.id}</span>
+              </div>
+              ${submitted ? (
+                isCorrect
+                  ? `<span class="px-2.5 py-1 rounded-lg bg-emerald-100 text-emerald-800 text-xs font-extrabold">✓ ${t({ en: 'Correct', zh: '答對' })}</span>`
+                  : `<span class="px-2.5 py-1 rounded-lg bg-rose-100 text-rose-800 text-xs font-extrabold">✗ ${t({ en: `Incorrect (Ans: ${letters[item.ans]})`, zh: `答錯（正確答案：${letters[item.ans]}）` })}</span>`
+              ) : ''}
+            </div>
+
+            <!-- Question Stem -->
+            <div class="text-sm sm:text-base font-bold text-slate-900 leading-relaxed mb-4">
+              <p>${item.q.en}</p>
+              ${state.bilingual ? `<p class="text-slate-700 font-semibold mt-1">${item.q.zh}</p>` : ''}
+            </div>
+
+            <!-- 4 Options (A, B, C, D) -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              ${item.options.map((opt, optIdx) => {
+                let optClass = 'border-slate-200 bg-slate-50/70 hover:bg-indigo-50/60 hover:border-indigo-300 text-slate-800';
+                let circleClass = 'bg-white border-slate-300 text-slate-700';
+
+                if (!submitted) {
+                  if (chosen === optIdx) {
+                    optClass = 'border-indigo-600 bg-indigo-50 text-indigo-950 ring-2 ring-indigo-600/20';
+                    circleClass = 'bg-indigo-600 border-indigo-600 text-white';
+                  }
+                } else {
+                  if (optIdx === item.ans) {
+                    optClass = 'border-emerald-500 bg-emerald-50 text-emerald-950 ring-2 ring-emerald-500/20';
+                    circleClass = 'bg-emerald-600 border-emerald-600 text-white';
+                  } else if (chosen === optIdx && optIdx !== item.ans) {
+                    optClass = 'border-rose-500 bg-rose-50 text-rose-950';
+                    circleClass = 'bg-rose-600 border-rose-600 text-white';
+                  } else {
+                    optClass = 'border-slate-200 bg-slate-50/40 text-slate-500 opacity-75';
+                  }
+                }
+
+                return `
+                  <button
+                    type="button"
+                    onclick="selectQuizOption(${qIdx}, ${optIdx})"
+                    ${submitted ? 'disabled' : ''}
+                    class="text-left p-3 rounded-xl border transition flex items-start gap-3 ${optClass}"
+                  >
+                    <span class="w-6 h-6 rounded-full border text-xs font-extrabold flex items-center justify-center shrink-0 mt-0.5 ${circleClass}">
+                      ${letters[optIdx]}
+                    </span>
+                    <span class="text-xs sm:text-sm font-semibold leading-snug">
+                      ${t(opt)}
+                    </span>
+                  </button>
+                `;
+              }).join('')}
+            </div>
+
+            <!-- Step-by-Step Explanation (Shown after Submit) -->
+            ${submitted ? `
+              <div class="mt-4 p-3.5 rounded-xl bg-slate-50 border border-slate-200 text-xs sm:text-sm text-slate-700 leading-relaxed">
+                <div class="font-extrabold text-indigo-900 mb-1">
+                  ${t({ en: `Solution (${letters[item.ans]}):`, zh: `題解（正確答案：${letters[item.ans]}）：` })}
+                </div>
+                <p>${item.exp.en}</p>
+                ${state.bilingual ? `<p class="text-slate-600 mt-1">${item.exp.zh}</p>` : ''}
+              </div>
+            ` : ''}
+          </div>
+        `;
+      });
+      html += `</div>`;
+
+      // Bottom Submit / Navigation Controls
+      html += `
+        <div class="mt-5 flex flex-col gap-3">
+          ${warning ? `
+            <div class="p-3 rounded-xl bg-amber-50 border border-amber-300 text-amber-900 text-xs sm:text-sm font-bold text-center">
+              ${t({
+                en: 'Please answer all 4 questions (Q1–Q4) before submitting.',
+                zh: '請先完成全部 4 題（Q1–Q4）再提交答案。'
+              })}
+            </div>
+          ` : ''}
+
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <button onclick="switchPage(5)" class="py-2.5 px-4 rounded-xl bg-white hover:bg-slate-100 border border-slate-200 text-xs sm:text-sm font-bold text-slate-700 transition">
+              ← ${t({ en: 'Back to P.5 All 4 Centres', zh: '返回 P.5 四心總覽' })}
+            </button>
+
+            ${!submitted ? `
+              <button onclick="submitQuiz()" class="py-3 px-6 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs sm:text-sm font-extrabold shadow-sm transition">
+                ${t({ en: 'Submit Answers 提交答案', zh: '提交答案' })}
+              </button>
+            ` : `
+              <button onclick="generateRandomQuiz()" class="py-3 px-6 rounded-xl bg-teal-600 hover:bg-teal-700 text-white text-xs sm:text-sm font-extrabold shadow-sm transition">
+                ↻ ${t({ en: 'Next Random Set (4 Qs)', zh: '下一組隨機 4 題' })}
+              </button>
+            `}
+          </div>
+        </div>
+      `;
+
+      container.innerHTML = html;
+    }
+
+    function toggleGridSnap() {
+      state.snapToGrid = !state.snapToGrid;
+      const btn = document.getElementById('gridBtn');
+      if (btn) {
+        btn.className = state.snapToGrid
+          ? 'px-3 py-2 rounded-xl text-xs font-bold bg-indigo-600 text-white border border-indigo-600 transition flex items-center gap-1.5'
+          : 'px-3 py-2 rounded-xl text-xs font-bold bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-300 transition flex items-center gap-1.5';
+      }
+      updateNavigationUI();
+      render();
+    }
+
+    function toggleP5Layer(key) {
+      state.p5Layers[key] = !state.p5Layers[key];
+      render();
+    }
+
+    function applyPreset(type) {
+      // Compute exact pixel coordinates in current canvas aspect ratio so right/equilateral triangles are exact!
+      const cx = canvasW * 0.50;
+      const cy = canvasH * 0.52;
+      const unit = Math.min(canvasW, canvasH);
+
+      if (type === 'acute') {
+        state.vertices.A = { x: cx - unit * 0.05, y: cy - unit * 0.34 };
+        state.vertices.B = { x: cx - unit * 0.32, y: cy + unit * 0.25 };
+        state.vertices.C = { x: cx + unit * 0.34, y: cy + unit * 0.25 };
+      } else if (type === 'right') {
+        // Exact 90-degree angle at C
+        state.vertices.A = { x: cx - unit * 0.28, y: cy - unit * 0.28 };
+        state.vertices.B = { x: cx + unit * 0.30, y: cy + unit * 0.24 };
+        state.vertices.C = { x: cx - unit * 0.28, y: cy + unit * 0.24 };
+      } else if (type === 'obtuse') {
+        state.vertices.A = { x: cx - unit * 0.36, y: cy - unit * 0.16 };
+        state.vertices.B = { x: cx - unit * 0.14, y: cy + unit * 0.26 };
+        state.vertices.C = { x: cx + unit * 0.38, y: cy + unit * 0.26 };
+      } else if (type === 'isosceles') {
+        state.vertices.A = { x: cx, y: cy - unit * 0.35 };
+        state.vertices.B = { x: cx - unit * 0.28, y: cy + unit * 0.27 };
+        state.vertices.C = { x: cx + unit * 0.28, y: cy + unit * 0.27 };
+      } else if (type === 'equilateral') {
+        const side = unit * 0.62;
+        const h = (side * Math.sqrt(3)) / 2;
+        state.vertices.A = { x: cx, y: cy - h * 0.58 };
+        state.vertices.B = { x: cx - side / 2, y: cy + h * 0.42 };
+        state.vertices.C = { x: cx + side / 2, y: cy + h * 0.42 };
+      }
+
+      syncNormFromPixels();
+      render();
+    }
+
+    function resetCurrentPage() {
+      applyPreset('acute');
+    }
+
+    function syncNormFromPixels() {
+      ['A', 'B', 'C'].forEach(k => {
+        state.normVertices[k] = {
+          x: state.vertices[k].x / canvasW,
+          y: state.vertices[k].y / canvasH
+        };
+      });
+    }
+
+    function syncPixelsFromNorm() {
+      ['A', 'B', 'C'].forEach(k => {
+        state.vertices[k] = {
+          x: state.normVertices[k].x * canvasW,
+          y: state.normVertices[k].y * canvasH
+        };
+      });
+    }
+
+    /**
+     * Responsive Canvas Sizing
+     */
+    function resizeCanvas() {
+      const rect = wrapper.getBoundingClientRect();
+      if (rect.width <= 0 || rect.height <= 0) return;
+      const dpr = window.devicePixelRatio || 1;
+      canvasW = rect.width;
+      canvasH = rect.height;
+      canvas.width = Math.round(canvasW * dpr);
+      canvas.height = Math.round(canvasH * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      syncPixelsFromNorm();
+      render();
+    }
+
+    /**
+     * Pointer & Touch Drag Interactions
+     */
+    function getCanvasCoords(evt) {
+      const rect = canvas.getBoundingClientRect();
+      const clientX = evt.touches ? evt.touches[0].clientX : evt.clientX;
+      const clientY = evt.touches ? evt.touches[0].clientY : evt.clientY;
+      return {
+        x: clientX - rect.left,
+        y: clientY - rect.top
+      };
+    }
+
+    function handlePointerDown(evt) {
+      const pos = getCanvasCoords(evt);
+      let closest = null;
+      let minD = 32; // Generous touch hit radius
+      ['A', 'B', 'C'].forEach(k => {
+        const d = dist(pos, state.vertices[k]);
+        if (d < minD) {
+          minD = d;
+          closest = k;
+        }
+      });
+      if (closest) {
+        state.draggingVertex = closest;
+        evt.preventDefault();
+        render();
+      }
+    }
+
+    function handlePointerMove(evt) {
+      if (!state.draggingVertex) return;
+      evt.preventDefault();
+      const pos = getCanvasCoords(evt);
+      const margin = 22;
+      let nx = Math.max(margin, Math.min(canvasW - margin, pos.x));
+      let ny = Math.max(margin, Math.min(canvasH - margin, pos.y));
+
+      if (state.snapToGrid) {
+        nx = Math.round(nx / 25) * 25;
+        ny = Math.round(ny / 25) * 25;
+      }
+
+      // Test new position to prevent degenerate / collinear triangle
+      const prev = { ...state.vertices[state.draggingVertex] };
+      state.vertices[state.draggingVertex] = { x: nx, y: ny };
+
+      const { A, B, C } = state.vertices;
+      const twiceArea = Math.abs((B.x - A.x) * (C.y - A.y) - (C.x - A.x) * (B.y - A.y));
+      if (twiceArea < 3000 || dist(A, B) < 45 || dist(B, C) < 45 || dist(A, C) < 45) {
+        state.vertices[state.draggingVertex] = prev;
+      } else {
+        syncNormFromPixels();
+        render();
+      }
+    }
+
+    function handlePointerUp() {
+      if (state.draggingVertex) {
+        state.draggingVertex = null;
+        render();
+      }
+    }
+
+    canvas.addEventListener('mousedown', handlePointerDown);
+    window.addEventListener('mousemove', handlePointerMove);
+    window.addEventListener('mouseup', handlePointerUp);
+
+    canvas.addEventListener('touchstart', handlePointerDown, { passive: false });
+    window.addEventListener('touchmove', handlePointerMove, { passive: false });
+    window.addEventListener('touchend', handlePointerUp);
+
+    // Initialize Application
+    window.addEventListener('resize', resizeCanvas);
+    if (typeof ResizeObserver !== 'undefined') {
+      new ResizeObserver(resizeCanvas).observe(wrapper);
+    }
+
+    window.onload = function () {
+      updateNavigationUI();
+      renderInfoPanel();
+      resizeCanvas();
+    };
+  </script>
+</body>
+</html>
